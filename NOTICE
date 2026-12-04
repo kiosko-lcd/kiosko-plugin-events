@@ -1,0 +1,38 @@
+kiosko-plugin-events
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+Data
+----
+The events this plugin shows come from:
+
+- Kulturklik, the cultural agenda of the Basque Government, through its
+  public API (https://api.euskadi.eus/culture/events/v1.0), and Euskadi's
+  tourism agenda (https://opendata.euskadi.eus/catalogo/-/agenda-turistica-de-euskadi/),
+  both published on Open Data Euskadi (https://opendata.euskadi.eus) under the
+  Creative Commons Attribution 4.0 licence
+  (https://creativecommons.org/licenses/by/4.0/). The widgets credit them as
+  "Kulturklik · Turismo Euskadi · Open Data Euskadi". The pictures of
+  Kulturklik's events are served from opendata.euskadi.eus with the events.
+
+- Ticketmaster's Discovery API (https://developer.ticketmaster.com), only
+  with a key of the user's own, under its terms of use
+  (https://developer.ticketmaster.com/support/terms-of-use/). Event content
+  belongs to its organisers and Ticketmaster; the plugin keeps it only for the
+  hours it is shown and credits it as "Ticketmaster".
+
+Test data
+---------
+The files in src/fixtures are kept as test data and remain their publishers'
+data:
+
+- kulturklik-upcoming-bizkaia.json, kulturklik-search-bos.json and
+  euskadi-tourism-agenda.json: answers of the Kulturklik API and the tourism
+  agenda recorded on 4 December 2026 (scripts/capture.ts), trimmed to their
+  first 30 events. CC BY 4.0, Basque Government / Open Data Euskadi.
+- ticketmaster-docs-events.json and ticketmaster-docs-event.json: the example
+  answers of Ticketmaster's Discovery API v2 documentation
+  (https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/),
+  as published there. Not answers of the live API.
+
+The sample data the widgets show in the gallery and in docs/ (an evening and a
+weekend in Bilbao) is made up: real venues, invented performers.

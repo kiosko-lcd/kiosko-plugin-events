@@ -1,0 +1,1550 @@
+{
+  "manifest": 1,
+  "id": "events",
+  "package": "kiosko-plugin-events",
+  "name": {
+    "en": "Events",
+    "es": "Eventos",
+    "de": "Veranstaltungen",
+    "zh-Hans": "活动",
+    "zh-Hant": "活動"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "What’s on around you: concerts, theatre, dance and plans for the coming days and this weekend, filtered by kind, venue, price and words; and the next dates of the artists you follow, with a countdown and an alert when they announce one near you or its tickets go on sale. From Kulturklik and the Basque tourism agenda (Basque Country and Navarre, no key) and Ticketmaster (anywhere, with a free key).",
+    "es": "Lo que hay cerca de ti: conciertos, teatro, danza y planes de los próximos días y de este fin de semana, filtrados por tipo, sala, precio y palabras; y las próximas fechas de los artistas que sigues, con cuenta atrás y un aviso cuando anuncian una cerca o salen a la venta sus entradas. De Kulturklik y la agenda turística de Euskadi (Euskadi y Navarra, sin clave) y de Ticketmaster (en cualquier sitio, con una clave gratuita).",
+    "de": "Was in deiner Nähe los ist: Konzerte, Theater, Tanz und Ausflüge der nächsten Tage und dieses Wochenendes, gefiltert nach Art, Ort, Preis und Wörtern; und die nächsten Termine der Künstler, denen du folgst, mit Countdown und einem Hinweis, wenn sie einen in deiner Nähe ankündigen oder der Vorverkauf beginnt. Aus Kulturklik und dem baskischen Tourismuskalender (Baskenland und Navarra, ohne Schlüssel) und von Ticketmaster (überall, mit kostenlosem Schlüssel).",
+    "zh-Hans": "你附近的活动：未来几天和本周末的音乐会、戏剧、舞蹈和其他活动，可按类型、场馆、价格和关键词筛选；还有你关注的艺人的下一场演出，附倒计时，并在他们宣布附近的新日期或开票时提醒你。数据来自 Kulturklik 和巴斯克旅游日历（巴斯克地区和纳瓦拉，无需密钥）以及 Ticketmaster（各地，需免费密钥）。",
+    "zh-Hant": "你附近的活動：未來幾天和本週末的音樂會、戲劇、舞蹈和其他活動，可依類型、場館、價格和關鍵字篩選；還有你關注的藝人的下一場演出，附倒數，並在他們宣布附近的新日期或開賣時提醒你。資料來自 Kulturklik 和巴斯克旅遊日曆（巴斯克地區和納瓦拉，無需金鑰）以及 Ticketmaster（各地，需免費金鑰）。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-events#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-events",
+  "icon": "calendar-days",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "info"
+  ],
+  "tags": [
+    "events",
+    "agenda",
+    "concerts",
+    "theatre",
+    "what’s on",
+    "weekend",
+    "culture",
+    "artists",
+    "tour",
+    "tickets",
+    "countdown",
+    "poster",
+    "photo"
+  ],
+  "permissions": {
+    "network": [
+      "api.euskadi.eus",
+      "opendata.euskadi.eus",
+      "app.ticketmaster.com",
+      "s1.ticketm.net"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "events/agenda: ticketmasterKey",
+      "risk": [],
+      "secret": true
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "events/upcoming",
+      "name": {
+        "en": "What’s on",
+        "es": "Agenda",
+        "de": "Was ist los",
+        "zh-Hans": "近期活动",
+        "zh-Hant": "近期活動"
+      },
+      "description": {
+        "en": "Concerts, theatre, dance and plans around your place, soonest first: when, what, where and how much, with an icon for each kind. Coming up, today or this weekend; only the kinds, venues, words or prices you want.",
+        "es": "Conciertos, teatro, danza y planes cerca de tu lugar, lo más próximo primero: cuándo, qué, dónde y cuánto cuesta, con un icono para cada tipo. Próximamente, hoy o este fin de semana; solo los tipos, salas, palabras o precios que quieras.",
+        "de": "Konzerte, Theater, Tanz und Ausflüge in deiner Nähe, das Nächste zuerst: wann, was, wo und wie teuer, mit einem Symbol für jede Art. Demnächst, heute oder dieses Wochenende; nur die Arten, Orte, Wörter oder Preise, die du willst.",
+        "zh-Hans": "你所在位置附近的音乐会、戏剧、舞蹈和其他活动，最近的排在前面：时间、内容、地点和价格，每种类型配有图标。可选即将举行、今天或本周末；只显示你想要的类型、场馆、关键词或价位。",
+        "zh-Hant": "你所在位置附近的音樂會、戲劇、舞蹈和其他活動，最近的排在前面：時間、內容、地點和價格，每種類型配有圖示。可選即將舉行、今天或本週末；只顯示你想要的類型、場館、關鍵字或價位。"
+      },
+      "icon": "calendar-days",
+      "category": "info",
+      "tags": [
+        "events",
+        "agenda",
+        "concerts",
+        "theatre",
+        "what’s on",
+        "weekend",
+        "culture"
+      ],
+      "size": {
+        "min": {
+          "w": 240,
+          "h": 90
+        },
+        "preferred": {
+          "w": 600,
+          "h": 320
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "events/agenda"
+      ],
+      "options": {
+        "default": {
+          "when": "soon",
+          "categories": [],
+          "onlyFree": false,
+          "maxPrice": 0,
+          "venues": [],
+          "keywords": [],
+          "rows": 0,
+          "layout": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "when": {
+            "title": "When",
+            "description": "This weekend: Friday to Sunday (the coming one from Monday to Thursday).",
+            "default": "soon",
+            "x-ui": {
+              "label": {
+                "en": "When",
+                "es": "Cuándo",
+                "de": "Wann",
+                "zh-Hans": "时间",
+                "zh-Hant": "時間"
+              },
+              "help": {
+                "en": "This weekend: Friday to Sunday (the coming one from Monday to Thursday).",
+                "es": "Este fin de semana: de viernes a domingo (el próximo, de lunes a jueves).",
+                "de": "Dieses Wochenende: Freitag bis Sonntag (von Montag bis Donnerstag das kommende).",
+                "zh-Hans": "本周末：周五至周日（周一至周四时指即将到来的周末）。",
+                "zh-Hant": "本週末：週五至週日（週一至週四時指即將到來的週末）。"
+              },
+              "labels": {
+                "soon": {
+                  "en": "Coming up",
+                  "es": "Próximamente",
+                  "de": "Demnächst",
+                  "zh-Hans": "即将举行",
+                  "zh-Hant": "即將舉行"
+                },
+                "today": {
+                  "en": "Today",
+                  "es": "Hoy",
+                  "de": "Heute",
+                  "zh-Hans": "今天",
+                  "zh-Hant": "今天"
+                },
+                "weekend": {
+                  "en": "This weekend",
+                  "es": "Este fin de semana",
+                  "de": "Dieses Wochenende",
+                  "zh-Hans": "本周末",
+                  "zh-Hant": "本週末"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "soon",
+              "today",
+              "weekend"
+            ]
+          },
+          "categories": {
+            "title": "Only these kinds",
+            "description": "Empty: every kind the source looks for.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Only these kinds",
+                "es": "Solo estos tipos",
+                "de": "Nur diese Arten",
+                "zh-Hans": "仅这些类型",
+                "zh-Hant": "僅這些類型"
+              },
+              "help": {
+                "en": "Empty: every kind the source looks for.",
+                "es": "Vacío: todos los que busca la fuente.",
+                "de": "Leer: alle, nach denen die Quelle sucht.",
+                "zh-Hans": "留空：数据源查找的全部类型。",
+                "zh-Hant": "留空：資料來源查找的全部類型。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "concert",
+              "x-ui": {
+                "labels": {
+                  "concert": {
+                    "en": "Concerts",
+                    "es": "Conciertos",
+                    "de": "Konzerte",
+                    "zh-Hans": "音乐会",
+                    "zh-Hant": "音樂會"
+                  },
+                  "theatre": {
+                    "en": "Theatre and comedy",
+                    "es": "Teatro y humor",
+                    "de": "Theater und Comedy",
+                    "zh-Hans": "戏剧与喜剧",
+                    "zh-Hant": "戲劇與喜劇"
+                  },
+                  "dance": {
+                    "en": "Dance",
+                    "es": "Danza",
+                    "de": "Tanz",
+                    "zh-Hans": "舞蹈",
+                    "zh-Hant": "舞蹈"
+                  },
+                  "exhibition": {
+                    "en": "Exhibitions",
+                    "es": "Exposiciones",
+                    "de": "Ausstellungen",
+                    "zh-Hans": "展览",
+                    "zh-Hant": "展覽"
+                  },
+                  "kids": {
+                    "en": "For children",
+                    "es": "Infantil",
+                    "de": "Für Kinder",
+                    "zh-Hans": "儿童活动",
+                    "zh-Hant": "兒童活動"
+                  },
+                  "festival": {
+                    "en": "Festivals and fiestas",
+                    "es": "Festivales y fiestas",
+                    "de": "Festivals und Feste",
+                    "zh-Hans": "节庆活动",
+                    "zh-Hant": "節慶活動"
+                  },
+                  "film": {
+                    "en": "Film",
+                    "es": "Cine",
+                    "de": "Film",
+                    "zh-Hans": "电影",
+                    "zh-Hant": "電影"
+                  },
+                  "talk": {
+                    "en": "Talks and books",
+                    "es": "Charlas y libros",
+                    "de": "Vorträge und Lesungen",
+                    "zh-Hans": "讲座与图书",
+                    "zh-Hant": "講座與圖書"
+                  },
+                  "fair": {
+                    "en": "Fairs and markets",
+                    "es": "Ferias y mercados",
+                    "de": "Messen und Märkte",
+                    "zh-Hans": "集市与展会",
+                    "zh-Hant": "市集與展會"
+                  },
+                  "sport": {
+                    "en": "Sport",
+                    "es": "Deporte",
+                    "de": "Sport",
+                    "zh-Hans": "体育",
+                    "zh-Hant": "體育"
+                  },
+                  "other": {
+                    "en": "Other",
+                    "es": "Otros",
+                    "de": "Sonstiges",
+                    "zh-Hans": "其他",
+                    "zh-Hant": "其他"
+                  }
+                }
+              },
+              "type": "string",
+              "enum": [
+                "concert",
+                "theatre",
+                "dance",
+                "exhibition",
+                "kids",
+                "festival",
+                "film",
+                "talk",
+                "fair",
+                "sport",
+                "other"
+              ]
+            }
+          },
+          "onlyFree": {
+            "title": "Only free ones",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only free ones",
+                "es": "Solo gratis",
+                "de": "Nur kostenlose",
+                "zh-Hans": "仅免费活动",
+                "zh-Hant": "僅免費活動"
+              }
+            },
+            "type": "boolean"
+          },
+          "maxPrice": {
+            "title": "At most this price",
+            "description": "By the cheapest ticket. 0: any price. What the source gives no price for is still shown.",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "At most this price",
+                "es": "Como mucho este precio",
+                "de": "Höchstens dieser Preis",
+                "zh-Hans": "最高价格",
+                "zh-Hant": "最高價格"
+              },
+              "help": {
+                "en": "By the cheapest ticket. 0: any price. What the source gives no price for is still shown.",
+                "es": "Por la entrada más barata. 0: cualquier precio. Lo que la fuente no pone precio se sigue mostrando.",
+                "de": "Nach dem günstigsten Ticket. 0: jeder Preis. Was ohne Preis in der Quelle steht, wird trotzdem gezeigt.",
+                "zh-Hans": "按最低票价计算。0：不限价格。数据源未注明价格的活动仍会显示。",
+                "zh-Hant": "依最低票價計算。0：不限價格。資料來源未註明價格的活動仍會顯示。"
+              },
+              "unit": "€",
+              "step": 1
+            },
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "venues": {
+            "title": "Venues or towns",
+            "description": "Only these (\"Kafe Antzokia\", \"Getxo\"), or all but some (\"!Bilborock\"). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Venues or towns",
+                "es": "Salas o municipios",
+                "de": "Spielstätten oder Orte",
+                "zh-Hans": "场馆或城镇",
+                "zh-Hant": "場館或城鎮"
+              },
+              "help": {
+                "en": "Only these (\"Kafe Antzokia\", \"Getxo\"), or all but some (\"!Bilborock\"). Empty: all.",
+                "es": "Solo estas («Kafe Antzokia», «Getxo»), o todas menos algunas («!Bilborock»). Vacío: todas.",
+                "de": "Nur diese („Kafe Antzokia“, „Getxo“) oder alle außer einigen („!Bilborock“). Leer: alle.",
+                "zh-Hans": "仅这些（“Kafe Antzokia”、“Getxo”），或排除某些（“!Bilborock”）。留空：全部。",
+                "zh-Hant": "僅這些（「Kafe Antzokia」、「Getxo」），或排除某些（「!Bilborock」）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "events/agenda",
+                "list": "venues"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "events/agenda",
+                  "list": "venues"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "keywords": {
+            "title": "Words in the title",
+            "description": "Only what has one of these words (\"jazz\", \"flamenco\"), or not (\"!workshop\"). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Words in the title",
+                "es": "Palabras del título",
+                "de": "Wörter im Titel",
+                "zh-Hans": "标题关键词",
+                "zh-Hant": "標題關鍵字"
+              },
+              "help": {
+                "en": "Only what has one of these words (\"jazz\", \"flamenco\"), or not (\"!workshop\"). Empty: all.",
+                "es": "Solo lo que tenga alguna de estas palabras («jazz», «flamenco»), o que no («!taller»). Vacío: todo.",
+                "de": "Nur, was eines dieser Wörter enthält („Jazz“, „Flamenco“), oder nicht („!Workshop“). Leer: alles.",
+                "zh-Hans": "仅显示标题含这些词的活动（“jazz”、“flamenco”），或排除（“!workshop”）。留空：全部。",
+                "zh-Hant": "僅顯示標題含這些詞的活動（「jazz」、「flamenco」），或排除（「!workshop」）。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/upcoming.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "events/artists",
+      "name": {
+        "en": "Your artists",
+        "es": "Tus artistas",
+        "de": "Deine Künstler",
+        "zh-Hans": "你的艺人",
+        "zh-Hant": "你的藝人"
+      },
+      "description": {
+        "en": "The next dates of the artists and shows you follow, with a countdown to each, where it is, and when its tickets go on sale; it takes the tile over as a sale opens.",
+        "es": "Las próximas fechas de los artistas y espectáculos que sigues, con la cuenta atrás de cada una, dónde es y cuándo salen a la venta las entradas; ocupa la tesela cuando abre una venta.",
+        "de": "Die nächsten Termine der Künstler und Shows, denen du folgst, mit Countdown, Ort und Vorverkaufsbeginn; wenn ein Vorverkauf startet, übernimmt es die Kachel.",
+        "zh-Hans": "你关注的艺人和节目的下一场演出：倒计时、地点和开票时间；开票时会占据该格子。",
+        "zh-Hant": "你關注的藝人和節目的下一場演出：倒數、地點和開賣時間；開賣時會佔據該方格。"
+      },
+      "icon": "ticket",
+      "category": "info",
+      "tags": [
+        "events",
+        "concerts",
+        "artists",
+        "tour",
+        "tickets",
+        "countdown"
+      ],
+      "size": {
+        "min": {
+          "w": 240,
+          "h": 90
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "events/agenda"
+      ],
+      "options": {
+        "default": {
+          "perArtist": 1,
+          "rows": 0,
+          "layout": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "perArtist": {
+            "title": "Dates of each",
+            "description": "Their next ones. 0: all.",
+            "default": 1,
+            "x-ui": {
+              "label": {
+                "en": "Dates of each",
+                "es": "Fechas de cada uno",
+                "de": "Termine pro Künstler",
+                "zh-Hans": "每位艺人的场次",
+                "zh-Hant": "每位藝人的場次"
+              },
+              "help": {
+                "en": "Their next ones. 0: all.",
+                "es": "Las próximas. 0: todas.",
+                "de": "Die nächsten. 0: alle.",
+                "zh-Hans": "最近的几场。0：全部。",
+                "zh-Hant": "最近的幾場。0：全部。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/artists.png",
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "events/spotlight",
+      "name": {
+        "en": "Spotlight",
+        "es": "Destacado",
+        "de": "Im Rampenlicht",
+        "zh-Hans": "焦点活动",
+        "zh-Hant": "焦點活動"
+      },
+      "description": {
+        "en": "One event at a time with its picture: what, when and where, moving on every few seconds; on a touch screen, a tap brings the next. Your artists come first.",
+        "es": "Un evento cada vez con su imagen: qué, cuándo y dónde, pasando al siguiente cada pocos segundos; en una pantalla táctil, al tocar pasa al siguiente. Tus artistas, primero.",
+        "de": "Eine Veranstaltung nach der anderen mit Bild: was, wann und wo, alle paar Sekunden die nächste; auf einem Touchscreen bringt ein Tippen die nächste. Deine Künstler zuerst.",
+        "zh-Hans": "每次展示一个带图片的活动：内容、时间和地点，每隔几秒切换；在触摸屏上轻点即可切换到下一个。优先显示你关注的艺人。",
+        "zh-Hant": "每次展示一個帶圖片的活動：內容、時間和地點，每隔幾秒切換；在觸控螢幕上輕點即可切換到下一個。優先顯示你關注的藝人。"
+      },
+      "icon": "image",
+      "category": "info",
+      "tags": [
+        "events",
+        "agenda",
+        "concerts",
+        "poster",
+        "photo",
+        "culture"
+      ],
+      "size": {
+        "min": {
+          "w": 240,
+          "h": 135
+        },
+        "preferred": {
+          "w": 480,
+          "h": 300
+        }
+      },
+      "chrome": "bare",
+      "sources": [
+        "events/agenda"
+      ],
+      "options": {
+        "default": {
+          "when": "soon",
+          "categories": [],
+          "onlyFree": false,
+          "maxPrice": 0,
+          "venues": [],
+          "keywords": [],
+          "rotateMs": 15000
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "when": {
+            "title": "When",
+            "description": "This weekend: Friday to Sunday (the coming one from Monday to Thursday).",
+            "default": "soon",
+            "x-ui": {
+              "label": {
+                "en": "When",
+                "es": "Cuándo",
+                "de": "Wann",
+                "zh-Hans": "时间",
+                "zh-Hant": "時間"
+              },
+              "help": {
+                "en": "This weekend: Friday to Sunday (the coming one from Monday to Thursday).",
+                "es": "Este fin de semana: de viernes a domingo (el próximo, de lunes a jueves).",
+                "de": "Dieses Wochenende: Freitag bis Sonntag (von Montag bis Donnerstag das kommende).",
+                "zh-Hans": "本周末：周五至周日（周一至周四时指即将到来的周末）。",
+                "zh-Hant": "本週末：週五至週日（週一至週四時指即將到來的週末）。"
+              },
+              "labels": {
+                "soon": {
+                  "en": "Coming up",
+                  "es": "Próximamente",
+                  "de": "Demnächst",
+                  "zh-Hans": "即将举行",
+                  "zh-Hant": "即將舉行"
+                },
+                "today": {
+                  "en": "Today",
+                  "es": "Hoy",
+                  "de": "Heute",
+                  "zh-Hans": "今天",
+                  "zh-Hant": "今天"
+                },
+                "weekend": {
+                  "en": "This weekend",
+                  "es": "Este fin de semana",
+                  "de": "Dieses Wochenende",
+                  "zh-Hans": "本周末",
+                  "zh-Hant": "本週末"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "soon",
+              "today",
+              "weekend"
+            ]
+          },
+          "categories": {
+            "title": "Only these kinds",
+            "description": "Empty: every kind the source looks for.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Only these kinds",
+                "es": "Solo estos tipos",
+                "de": "Nur diese Arten",
+                "zh-Hans": "仅这些类型",
+                "zh-Hant": "僅這些類型"
+              },
+              "help": {
+                "en": "Empty: every kind the source looks for.",
+                "es": "Vacío: todos los que busca la fuente.",
+                "de": "Leer: alle, nach denen die Quelle sucht.",
+                "zh-Hans": "留空：数据源查找的全部类型。",
+                "zh-Hant": "留空：資料來源查找的全部類型。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "concert",
+              "x-ui": {
+                "labels": {
+                  "concert": {
+                    "en": "Concerts",
+                    "es": "Conciertos",
+                    "de": "Konzerte",
+                    "zh-Hans": "音乐会",
+                    "zh-Hant": "音樂會"
+                  },
+                  "theatre": {
+                    "en": "Theatre and comedy",
+                    "es": "Teatro y humor",
+                    "de": "Theater und Comedy",
+                    "zh-Hans": "戏剧与喜剧",
+                    "zh-Hant": "戲劇與喜劇"
+                  },
+                  "dance": {
+                    "en": "Dance",
+                    "es": "Danza",
+                    "de": "Tanz",
+                    "zh-Hans": "舞蹈",
+                    "zh-Hant": "舞蹈"
+                  },
+                  "exhibition": {
+                    "en": "Exhibitions",
+                    "es": "Exposiciones",
+                    "de": "Ausstellungen",
+                    "zh-Hans": "展览",
+                    "zh-Hant": "展覽"
+                  },
+                  "kids": {
+                    "en": "For children",
+                    "es": "Infantil",
+                    "de": "Für Kinder",
+                    "zh-Hans": "儿童活动",
+                    "zh-Hant": "兒童活動"
+                  },
+                  "festival": {
+                    "en": "Festivals and fiestas",
+                    "es": "Festivales y fiestas",
+                    "de": "Festivals und Feste",
+                    "zh-Hans": "节庆活动",
+                    "zh-Hant": "節慶活動"
+                  },
+                  "film": {
+                    "en": "Film",
+                    "es": "Cine",
+                    "de": "Film",
+                    "zh-Hans": "电影",
+                    "zh-Hant": "電影"
+                  },
+                  "talk": {
+                    "en": "Talks and books",
+                    "es": "Charlas y libros",
+                    "de": "Vorträge und Lesungen",
+                    "zh-Hans": "讲座与图书",
+                    "zh-Hant": "講座與圖書"
+                  },
+                  "fair": {
+                    "en": "Fairs and markets",
+                    "es": "Ferias y mercados",
+                    "de": "Messen und Märkte",
+                    "zh-Hans": "集市与展会",
+                    "zh-Hant": "市集與展會"
+                  },
+                  "sport": {
+                    "en": "Sport",
+                    "es": "Deporte",
+                    "de": "Sport",
+                    "zh-Hans": "体育",
+                    "zh-Hant": "體育"
+                  },
+                  "other": {
+                    "en": "Other",
+                    "es": "Otros",
+                    "de": "Sonstiges",
+                    "zh-Hans": "其他",
+                    "zh-Hant": "其他"
+                  }
+                }
+              },
+              "type": "string",
+              "enum": [
+                "concert",
+                "theatre",
+                "dance",
+                "exhibition",
+                "kids",
+                "festival",
+                "film",
+                "talk",
+                "fair",
+                "sport",
+                "other"
+              ]
+            }
+          },
+          "onlyFree": {
+            "title": "Only free ones",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only free ones",
+                "es": "Solo gratis",
+                "de": "Nur kostenlose",
+                "zh-Hans": "仅免费活动",
+                "zh-Hant": "僅免費活動"
+              }
+            },
+            "type": "boolean"
+          },
+          "maxPrice": {
+            "title": "At most this price",
+            "description": "By the cheapest ticket. 0: any price. What the source gives no price for is still shown.",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "At most this price",
+                "es": "Como mucho este precio",
+                "de": "Höchstens dieser Preis",
+                "zh-Hans": "最高价格",
+                "zh-Hant": "最高價格"
+              },
+              "help": {
+                "en": "By the cheapest ticket. 0: any price. What the source gives no price for is still shown.",
+                "es": "Por la entrada más barata. 0: cualquier precio. Lo que la fuente no pone precio se sigue mostrando.",
+                "de": "Nach dem günstigsten Ticket. 0: jeder Preis. Was ohne Preis in der Quelle steht, wird trotzdem gezeigt.",
+                "zh-Hans": "按最低票价计算。0：不限价格。数据源未注明价格的活动仍会显示。",
+                "zh-Hant": "依最低票價計算。0：不限價格。資料來源未註明價格的活動仍會顯示。"
+              },
+              "unit": "€",
+              "step": 1
+            },
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "venues": {
+            "title": "Venues or towns",
+            "description": "Only these (\"Kafe Antzokia\", \"Getxo\"), or all but some (\"!Bilborock\"). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Venues or towns",
+                "es": "Salas o municipios",
+                "de": "Spielstätten oder Orte",
+                "zh-Hans": "场馆或城镇",
+                "zh-Hant": "場館或城鎮"
+              },
+              "help": {
+                "en": "Only these (\"Kafe Antzokia\", \"Getxo\"), or all but some (\"!Bilborock\"). Empty: all.",
+                "es": "Solo estas («Kafe Antzokia», «Getxo»), o todas menos algunas («!Bilborock»). Vacío: todas.",
+                "de": "Nur diese („Kafe Antzokia“, „Getxo“) oder alle außer einigen („!Bilborock“). Leer: alle.",
+                "zh-Hans": "仅这些（“Kafe Antzokia”、“Getxo”），或排除某些（“!Bilborock”）。留空：全部。",
+                "zh-Hant": "僅這些（「Kafe Antzokia」、「Getxo」），或排除某些（「!Bilborock」）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "events/agenda",
+                "list": "venues"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "events/agenda",
+                  "list": "venues"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "keywords": {
+            "title": "Words in the title",
+            "description": "Only what has one of these words (\"jazz\", \"flamenco\"), or not (\"!workshop\"). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Words in the title",
+                "es": "Palabras del título",
+                "de": "Wörter im Titel",
+                "zh-Hans": "标题关键词",
+                "zh-Hant": "標題關鍵字"
+              },
+              "help": {
+                "en": "Only what has one of these words (\"jazz\", \"flamenco\"), or not (\"!workshop\"). Empty: all.",
+                "es": "Solo lo que tenga alguna de estas palabras («jazz», «flamenco»), o que no («!taller»). Vacío: todo.",
+                "de": "Nur, was eines dieser Wörter enthält („Jazz“, „Flamenco“), oder nicht („!Workshop“). Leer: alles.",
+                "zh-Hans": "仅显示标题含这些词的活动（“jazz”、“flamenco”），或排除（“!workshop”）。留空：全部。",
+                "zh-Hant": "僅顯示標題含這些詞的活動（「jazz」、「flamenco」），或排除（「!workshop」）。留空：全部。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "rotateMs": {
+            "title": "Next one every",
+            "default": 15000,
+            "x-ui": {
+              "label": {
+                "en": "Next one every",
+                "es": "Siguiente cada",
+                "de": "Nächste alle",
+                "zh-Hans": "切换间隔",
+                "zh-Hant": "切換間隔"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 5000,
+            "maximum": 600000
+          }
+        }
+      },
+      "screenshot": "docs/spotlight.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "events/agenda",
+      "name": {
+        "en": "Events",
+        "es": "Eventos",
+        "de": "Veranstaltungen",
+        "zh-Hans": "活动",
+        "zh-Hant": "活動"
+      },
+      "description": {
+        "en": "What’s on around your place for the next days, from Kulturklik and Euskadi’s tourism agenda (Basque Country and Navarre, no key) and Ticketmaster (anywhere, with a free key), merged; and the next dates of the artists and shows you follow. Each source is asked a few times a day.",
+        "es": "Lo que hay cerca de tu lugar en los próximos días, de Kulturklik y la agenda turística de Euskadi (Euskadi y Navarra, sin clave) y de Ticketmaster (en cualquier sitio, con una clave gratuita), unificado; y las próximas fechas de los artistas y espectáculos que sigues. Cada fuente se consulta unas pocas veces al día.",
+        "de": "Was in den nächsten Tagen in deiner Nähe los ist, aus Kulturklik und dem baskischen Tourismuskalender (Baskenland und Navarra, ohne Schlüssel) und von Ticketmaster (überall, mit einem kostenlosen Schlüssel), zusammengeführt; und die nächsten Termine der Künstler und Shows, denen du folgst. Jede Quelle wird nur ein paarmal am Tag gefragt.",
+        "zh-Hans": "你所在位置附近未来几天的活动，来自 Kulturklik 和巴斯克旅游日历（巴斯克地区和纳瓦拉，无需密钥）以及 Ticketmaster（各地，需免费密钥），合并去重；还有你关注的艺人和节目的下一场演出。每个数据源每天只查询几次。",
+        "zh-Hant": "你所在位置附近未來幾天的活動，來自 Kulturklik 和巴斯克旅遊日曆（巴斯克地區和納瓦拉，無需金鑰）以及 Ticketmaster（各地，需免費金鑰），合併去重；還有你關注的藝人和節目的下一場演出。每個資料來源每天只查詢幾次。"
+      },
+      "polled": true,
+      "intervalMs": 1800000,
+      "options": {
+        "default": {
+          "artists": [],
+          "categories": [
+            "concert",
+            "theatre",
+            "dance",
+            "festival",
+            "kids",
+            "fair"
+          ],
+          "radiusKm": 25,
+          "days": 14,
+          "includeOngoing": false,
+          "artistsKm": 400,
+          "ticketmasterKey": "",
+          "language": "auto",
+          "providers": [
+            "kulturklik",
+            "euskadi",
+            "ticketmaster"
+          ],
+          "latitude": 0,
+          "longitude": 0,
+          "placeName": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "artists": {
+            "title": "Artists and shows you follow",
+            "description": "As they are billed (\"Rosalía\", \"Bilbao BBK Live\"). Their next dates go on the Your artists widget, with an alert when one announces a date near you or its tickets go on sale.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Artists and shows you follow",
+                "es": "Artistas y espectáculos que sigues",
+                "de": "Künstler und Shows, denen du folgst",
+                "zh-Hans": "你关注的艺人和节目",
+                "zh-Hant": "你關注的藝人和節目"
+              },
+              "help": {
+                "en": "As they are billed (\"Rosalía\", \"Bilbao BBK Live\"). Their next dates go on the Your artists widget, with an alert when one announces a date near you or its tickets go on sale.",
+                "es": "Como aparecen en los carteles («Rosalía», «Bilbao BBK Live»). Sus próximas fechas van al widget Tus artistas, con un aviso cuando anuncian una fecha cerca o salen a la venta sus entradas.",
+                "de": "So, wie sie auf Plakaten stehen („Rosalía“, „Bilbao BBK Live“). Ihre nächsten Termine erscheinen im Widget „Deine Künstler“, mit einem Hinweis, wenn sie einen Termin in deiner Nähe ankündigen oder der Vorverkauf beginnt.",
+                "zh-Hans": "按海报上的写法（“Rosalía”、“Bilbao BBK Live”）。他们的下一场演出会显示在“你的艺人”小组件中；在你附近宣布新日期或开票时会提醒你。",
+                "zh-Hant": "依海報上的寫法（「Rosalía」、「Bilbao BBK Live」）。他們的下一場演出會顯示在「你的藝人」小工具中；在你附近宣布新日期或開賣時會提醒你。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "title": "Artist or show",
+              "default": "",
+              "x-ui": {
+                "label": {
+                  "en": "Artist or show",
+                  "es": "Artista o espectáculo",
+                  "de": "Künstler oder Show",
+                  "zh-Hans": "艺人或节目",
+                  "zh-Hant": "藝人或節目"
+                },
+                "placeholder": "Rosalía"
+              },
+              "type": "string"
+            },
+            "maxItems": 30
+          },
+          "categories": {
+            "title": "What to look for",
+            "description": "Empty: everything the sources have (talks, workshops, fairs…).",
+            "default": [
+              "concert",
+              "theatre",
+              "dance",
+              "festival",
+              "kids",
+              "fair"
+            ],
+            "x-ui": {
+              "label": {
+                "en": "What to look for",
+                "es": "Qué buscar",
+                "de": "Wonach suchen",
+                "zh-Hans": "查找哪些活动",
+                "zh-Hant": "查找哪些活動"
+              },
+              "help": {
+                "en": "Empty: everything the sources have (talks, workshops, fairs…).",
+                "es": "Vacío: todo lo que tengan las fuentes (charlas, talleres, ferias…).",
+                "de": "Leer: alles, was die Quellen haben (Vorträge, Workshops, Märkte …).",
+                "zh-Hans": "留空：数据源中的全部活动（讲座、工作坊、集市……）。",
+                "zh-Hant": "留空：資料來源中的全部活動（講座、工作坊、市集……）。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "concert",
+              "x-ui": {
+                "labels": {
+                  "concert": {
+                    "en": "Concerts",
+                    "es": "Conciertos",
+                    "de": "Konzerte",
+                    "zh-Hans": "音乐会",
+                    "zh-Hant": "音樂會"
+                  },
+                  "theatre": {
+                    "en": "Theatre and comedy",
+                    "es": "Teatro y humor",
+                    "de": "Theater und Comedy",
+                    "zh-Hans": "戏剧与喜剧",
+                    "zh-Hant": "戲劇與喜劇"
+                  },
+                  "dance": {
+                    "en": "Dance",
+                    "es": "Danza",
+                    "de": "Tanz",
+                    "zh-Hans": "舞蹈",
+                    "zh-Hant": "舞蹈"
+                  },
+                  "exhibition": {
+                    "en": "Exhibitions",
+                    "es": "Exposiciones",
+                    "de": "Ausstellungen",
+                    "zh-Hans": "展览",
+                    "zh-Hant": "展覽"
+                  },
+                  "kids": {
+                    "en": "For children",
+                    "es": "Infantil",
+                    "de": "Für Kinder",
+                    "zh-Hans": "儿童活动",
+                    "zh-Hant": "兒童活動"
+                  },
+                  "festival": {
+                    "en": "Festivals and fiestas",
+                    "es": "Festivales y fiestas",
+                    "de": "Festivals und Feste",
+                    "zh-Hans": "节庆活动",
+                    "zh-Hant": "節慶活動"
+                  },
+                  "film": {
+                    "en": "Film",
+                    "es": "Cine",
+                    "de": "Film",
+                    "zh-Hans": "电影",
+                    "zh-Hant": "電影"
+                  },
+                  "talk": {
+                    "en": "Talks and books",
+                    "es": "Charlas y libros",
+                    "de": "Vorträge und Lesungen",
+                    "zh-Hans": "讲座与图书",
+                    "zh-Hant": "講座與圖書"
+                  },
+                  "fair": {
+                    "en": "Fairs and markets",
+                    "es": "Ferias y mercados",
+                    "de": "Messen und Märkte",
+                    "zh-Hans": "集市与展会",
+                    "zh-Hant": "市集與展會"
+                  },
+                  "sport": {
+                    "en": "Sport",
+                    "es": "Deporte",
+                    "de": "Sport",
+                    "zh-Hans": "体育",
+                    "zh-Hant": "體育"
+                  },
+                  "other": {
+                    "en": "Other",
+                    "es": "Otros",
+                    "de": "Sonstiges",
+                    "zh-Hans": "其他",
+                    "zh-Hant": "其他"
+                  }
+                }
+              },
+              "type": "string",
+              "enum": [
+                "concert",
+                "theatre",
+                "dance",
+                "exhibition",
+                "kids",
+                "festival",
+                "film",
+                "talk",
+                "fair",
+                "sport",
+                "other"
+              ]
+            }
+          },
+          "radiusKm": {
+            "title": "How far from your place",
+            "default": 25,
+            "x-ui": {
+              "label": {
+                "en": "How far from your place",
+                "es": "A qué distancia de tu lugar",
+                "de": "Wie weit von deinem Ort",
+                "zh-Hans": "距你所在位置的范围",
+                "zh-Hant": "距你所在位置的範圍"
+              },
+              "unit": "km"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "days": {
+            "title": "Days ahead",
+            "default": 14,
+            "x-ui": {
+              "label": {
+                "en": "Days ahead",
+                "es": "Días por delante",
+                "de": "Tage voraus",
+                "zh-Hans": "未来天数",
+                "zh-Hant": "未來天數"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "includeOngoing": {
+            "title": "Also what is already on",
+            "description": "Exhibitions and seasons that opened before today and run for more than four days. Off: what starts from today on, and short runs.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Also what is already on",
+                "es": "También lo que ya está en marcha",
+                "de": "Auch, was schon läuft",
+                "zh-Hans": "也包括已在进行中的",
+                "zh-Hant": "也包括已在進行中的"
+              },
+              "help": {
+                "en": "Exhibitions and seasons that opened before today and run for more than four days. Off: what starts from today on, and short runs.",
+                "es": "Exposiciones y temporadas que empezaron antes de hoy y duran más de cuatro días. Apagado: lo que empieza de hoy en adelante y lo que dura poco.",
+                "de": "Ausstellungen und Spielzeiten, die vor heute begonnen haben und länger als vier Tage laufen. Aus: was ab heute beginnt, und kurze Reihen.",
+                "zh-Hans": "今天之前已开幕且持续四天以上的展览和演出季。关闭：仅显示从今天起开始的活动和短期活动。",
+                "zh-Hant": "今天之前已開幕且持續四天以上的展覽和演出季。關閉：僅顯示從今天起開始的活動和短期活動。"
+              }
+            },
+            "type": "boolean"
+          },
+          "artistsKm": {
+            "title": "Your artists: how far you would travel",
+            "description": "Their dates farther than this are left out. 0: anywhere.",
+            "default": 400,
+            "x-ui": {
+              "label": {
+                "en": "Your artists: how far you would travel",
+                "es": "Tus artistas: hasta dónde viajarías",
+                "de": "Deine Künstler: wie weit du fahren würdest",
+                "zh-Hans": "你的艺人：愿意去多远",
+                "zh-Hant": "你的藝人：願意去多遠"
+              },
+              "help": {
+                "en": "Their dates farther than this are left out. 0: anywhere.",
+                "es": "Sus fechas más lejos que esto se dejan fuera. 0: en cualquier sitio.",
+                "de": "Termine, die weiter weg sind, werden weggelassen. 0: überall.",
+                "zh-Hans": "超出此距离的演出不显示。0：不限。",
+                "zh-Hant": "超出此距離的演出不顯示。0：不限。"
+              },
+              "unit": "km"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "ticketmasterKey": {
+            "title": "Ticketmaster key (optional)",
+            "description": "Free at developer.ticketmaster.com (the \"Consumer Key\"). Adds the concerts and shows Ticketmaster sells, anywhere, and when their tickets go on sale. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Ticketmaster key (optional)",
+                "es": "Clave de Ticketmaster (opcional)",
+                "de": "Ticketmaster-Schlüssel (optional)",
+                "zh-Hans": "Ticketmaster 密钥（可选）",
+                "zh-Hant": "Ticketmaster 金鑰（選用）"
+              },
+              "help": {
+                "en": "Free at developer.ticketmaster.com (the \"Consumer Key\"). Adds the concerts and shows Ticketmaster sells, anywhere, and when their tickets go on sale.",
+                "es": "Gratis en developer.ticketmaster.com (la «Consumer Key»). Añade los conciertos y espectáculos que vende Ticketmaster, en cualquier sitio, y cuándo salen a la venta sus entradas.",
+                "de": "Kostenlos auf developer.ticketmaster.com (der „Consumer Key“). Fügt die Konzerte und Shows hinzu, die Ticketmaster verkauft, überall, und wann der Vorverkauf beginnt.",
+                "zh-Hans": "在 developer.ticketmaster.com 免费获取（“Consumer Key”）。加入 Ticketmaster 售票的各地音乐会和演出，以及开票时间。",
+                "zh-Hant": "在 developer.ticketmaster.com 免費取得（「Consumer Key」）。加入 Ticketmaster 售票的各地音樂會和演出，以及開賣時間。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "language": {
+            "title": "Event texts in",
+            "description": "When a source has them in Spanish and Basque.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Event texts in",
+                "es": "Textos de los eventos en",
+                "de": "Texte der Veranstaltungen auf",
+                "zh-Hans": "活动文字使用",
+                "zh-Hant": "活動文字使用"
+              },
+              "help": {
+                "en": "When a source has them in Spanish and Basque.",
+                "es": "Cuando una fuente los tiene en castellano y en euskera.",
+                "de": "Wenn eine Quelle sie auf Spanisch und Baskisch hat.",
+                "zh-Hans": "当数据源同时提供西班牙语和巴斯克语时。",
+                "zh-Hant": "當資料來源同時提供西班牙語和巴斯克語時。"
+              },
+              "advanced": true,
+              "labels": {
+                "auto": {
+                  "en": "By Kiosko’s language",
+                  "es": "Según el idioma de Kiosko",
+                  "de": "Nach Kioskos Sprache",
+                  "zh-Hans": "按 Kiosko 的语言",
+                  "zh-Hant": "依 Kiosko 的語言"
+                },
+                "es": {
+                  "en": "Spanish",
+                  "es": "Castellano",
+                  "de": "Spanisch",
+                  "zh-Hans": "西班牙语",
+                  "zh-Hant": "西班牙語"
+                },
+                "eu": {
+                  "en": "Basque",
+                  "es": "Euskera",
+                  "de": "Baskisch",
+                  "zh-Hans": "巴斯克语",
+                  "zh-Hant": "巴斯克語"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "es",
+              "eu"
+            ]
+          },
+          "providers": {
+            "title": "Sources",
+            "description": "Each is only asked where it has events.",
+            "default": [
+              "kulturklik",
+              "euskadi",
+              "ticketmaster"
+            ],
+            "x-ui": {
+              "label": {
+                "en": "Sources",
+                "es": "Fuentes",
+                "de": "Quellen",
+                "zh-Hans": "数据源",
+                "zh-Hant": "資料來源"
+              },
+              "help": {
+                "en": "Each is only asked where it has events.",
+                "es": "Cada una solo se consulta donde tiene eventos.",
+                "de": "Jede wird nur dort gefragt, wo sie Termine hat.",
+                "zh-Hans": "每个数据源只在其覆盖的地区查询。",
+                "zh-Hant": "每個資料來源只在其涵蓋的地區查詢。"
+              },
+              "advanced": true
+            },
+            "type": "array",
+            "items": {
+              "default": "kulturklik",
+              "x-ui": {
+                "labels": {
+                  "kulturklik": {
+                    "en": "Kulturklik (Basque Country and Navarre)",
+                    "es": "Kulturklik (Euskadi y Navarra)",
+                    "de": "Kulturklik (Baskenland und Navarra)",
+                    "zh-Hans": "Kulturklik（巴斯克地区和纳瓦拉）",
+                    "zh-Hant": "Kulturklik（巴斯克地區和納瓦拉）"
+                  },
+                  "euskadi": {
+                    "en": "Basque tourism agenda (fiestas)",
+                    "es": "Agenda turística de Euskadi (fiestas)",
+                    "de": "Tourismuskalender Baskenland (Feste)",
+                    "zh-Hans": "巴斯克旅游日历（节庆）",
+                    "zh-Hant": "巴斯克旅遊日曆（節慶）"
+                  },
+                  "ticketmaster": {
+                    "en": "Ticketmaster (with a key)",
+                    "es": "Ticketmaster (con clave)",
+                    "de": "Ticketmaster (mit Schlüssel)",
+                    "zh-Hans": "Ticketmaster（需密钥）",
+                    "zh-Hant": "Ticketmaster（需金鑰）"
+                  }
+                }
+              },
+              "type": "string",
+              "enum": [
+                "kulturklik",
+                "euskadi",
+                "ticketmaster"
+              ]
+            }
+          },
+          "latitude": {
+            "title": "Latitude",
+            "description": "Leave latitude and longitude at 0 to use the place in Settings.",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Latitude",
+                "es": "Latitud",
+                "de": "Breitengrad",
+                "zh-Hant": "緯度",
+                "zh-Hans": "纬度"
+              },
+              "help": {
+                "en": "Leave latitude and longitude at 0 to use the place in Settings.",
+                "es": "Con latitud y longitud a 0 se usa el lugar de los ajustes.",
+                "de": "Breiten- und Längengrad auf 0 lassen, um den Ort aus den Einstellungen zu verwenden.",
+                "zh-Hant": "緯度和經度保持 0 即使用設定中的地點。",
+                "zh-Hans": "纬度和经度保持为 0 时使用设置中的地点。"
+              },
+              "advanced": true,
+              "unit": "°",
+              "step": 0.0001
+            },
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "title": "Longitude",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Longitude",
+                "es": "Longitud",
+                "de": "Längengrad",
+                "zh-Hant": "經度",
+                "zh-Hans": "经度"
+              },
+              "advanced": true,
+              "unit": "°",
+              "step": 0.0001
+            },
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "placeName": {
+            "title": "Place name",
+            "description": "Empty: the one in Settings.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Place name",
+                "es": "Nombre del lugar",
+                "de": "Ortsname",
+                "zh-Hant": "地點名稱",
+                "zh-Hans": "地点名称"
+              },
+              "help": {
+                "en": "Empty: the one in Settings.",
+                "es": "Vacío: el de los ajustes.",
+                "de": "Leer: der aus den Einstellungen.",
+                "zh-Hant": "留空：使用設定中的地點。",
+                "zh-Hans": "留空：使用设置中的地点。"
+              },
+              "advanced": true,
+              "placeholder": "Madrid"
+            },
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "agenda",
+      "name": {
+        "en": "Agenda",
+        "es": "Agenda",
+        "de": "Veranstaltungskalender",
+        "zh-Hans": "活动日程",
+        "zh-Hant": "活動日程"
+      },
+      "icon": "calendar-days",
+      "widgets": [
+        "events/spotlight",
+        "events/upcoming",
+        "events/artists"
+      ],
+      "layouts": [
+        "wide",
+        "square",
+        "tall"
+      ]
+    }
+  ],
+  "markets": {
+    "note": {
+      "en": "Without a key, the Basque Country and Navarre (Kulturklik, Euskadi’s tourism agenda); with a free Ticketmaster key, wherever Ticketmaster sells.",
+      "es": "Sin clave, Euskadi y Navarra (Kulturklik, la agenda turística de Euskadi); con una clave gratuita de Ticketmaster, donde venda Ticketmaster.",
+      "de": "Ohne Schlüssel das Baskenland und Navarra (Kulturklik, baskischer Tourismuskalender); mit einem kostenlosen Ticketmaster-Schlüssel überall, wo Ticketmaster verkauft.",
+      "zh-Hans": "无需密钥时覆盖巴斯克地区和纳瓦拉（Kulturklik、巴斯克旅游日历）；使用免费的 Ticketmaster 密钥后，覆盖 Ticketmaster 售票的所有地区。",
+      "zh-Hant": "無需金鑰時涵蓋巴斯克地區和納瓦拉（Kulturklik、巴斯克旅遊日曆）；使用免費的 Ticketmaster 金鑰後，涵蓋 Ticketmaster 售票的所有地區。"
+    }
+  },
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-events/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-events#readme"
+  },
+  "resources": {
+    "memoryMb": 60,
+    "cpu": "low",
+    "note": {
+      "en": "Measured at 38 MB with its sample data; the spotlight’s pictures and a long agenda add some.",
+      "es": "Medido en 38 MB con sus datos de ejemplo; las imágenes del destacado y una agenda larga suman algo más.",
+      "de": "Mit Beispieldaten 38 MB gemessen; die Bilder des Rampenlichts und ein langer Kalender kommen hinzu.",
+      "zh-Hans": "使用示例数据实测 38 MB；焦点活动的图片和较长的日程会再多占一些。",
+      "zh-Hant": "使用範例資料實測 38 MB；焦點活動的圖片和較長的日程會再多佔一些。"
+    }
+  }
+}
