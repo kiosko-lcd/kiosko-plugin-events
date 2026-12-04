@@ -1,0 +1,81 @@
+{
+  "name": "kiosko-plugin-events",
+  "version": "0.1.0",
+  "description": "What's on near you, on the panel: concerts, theatre, dance, festivals and plans for children, this weekend or in the coming days, with the date, time, venue and price; the next dates of the artists you follow with a countdown, and an alert when they announce one near you or their tickets go on sale. Basque Country and Navarre through Kulturklik and Open Data Euskadi, with no key; anywhere Ticketmaster sells, with a free key of your own.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": [
+    "kiosko",
+    "kiosko-plugin",
+    "lcd",
+    "widgets",
+    "info",
+    "events",
+    "agenda",
+    "concerts",
+    "theatre",
+    "festivals",
+    "tickets",
+    "kulturklik",
+    "open-data-euskadi",
+    "ticketmaster",
+    "bilbao",
+    "basque-country"
+  ],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-events#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-events.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiosko-lcd/kiosko-plugin-events/issues"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "events",
+    "sdk": "^0.2.0",
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "kiosko-manifest.json",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --conditions=source --test \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@kiosko/sdk": "^0.2.0"
+  },
+  "devDependencies": {
+    "@kiosko/sdk": "^0.2.28",
+    "@loksly/lcd-canvas-kit": "^0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
