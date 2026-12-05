@@ -9,7 +9,7 @@
 import { defineWidget, drawMore, listLayout, listOptions, t, type Graphics, type Infer, type RenderContext } from '@kiosko/sdk';
 import { dayLabel, dayOf, dayRange, daysBetween } from './dates.ts';
 import { demoEvents } from './demo.ts';
-import { CANCELLED, POSTPONED, TODAY, TOMORROW, drawCategory, drawCredit, drawFacts, drawMessage, intlLocale, type Fact, kmText, priceText, problemOf, strike, whenParts, whenText } from './draw.ts';
+import { CANCELLED, POSTPONED, TODAY, TOMORROW, drawCategory, drawCredit, drawFacts, drawMessage, intlLocale, type Fact, kmText, priceText, problemOf, strike, untilDay, whenText } from './draw.ts';
 import { L } from './i18n.ts';
 import { filterFields, pickEvents, whenField, windowOf, type When } from './pick.ts';
 import { SOURCE } from './source.ts';
@@ -51,20 +51,21 @@ function dayHeading(ctx: Ctx, day: string, now: number): string {
 }
 
 /**
- * When, in the row's own column: under a day's heading only the time (or
- * nothing for an all-day event); without headings, the day too.
+ * When, in the row's own column. Where the day is said above it (under a
+ * day's heading, or in a list of today's or tomorrow's) only the time, or
+ * nothing for an all-day event; elsewhere the day too.
  */
-function rowWhen(ctx: Ctx, e: AgendaEvent, grouped: boolean): string {
-  if (!grouped) return whenText(ctx, e, ctx.now);
-  return e.timed && e.date >= dayOf(ctx.now) ? ctx.fmt.time(e.start) : '';
+function rowWhen(ctx: Ctx, e: AgendaEvent, day: string | null): string {
+  if (day === null) return whenText(ctx, e, ctx.now);
+  return e.timed && e.date >= day ? ctx.fmt.time(e.start) : '';
 }
 
-/** "until 14 Dec" for what is already on, beside the title. */
-function untilText(ctx: Ctx, e: AgendaEvent): string | null {
-  return e.date < dayOf(ctx.now) ? whenParts(ctx, e, ctx.now).day : null;
+/** "until 14 Dec", beside the title, for what is already on by the day the list is about (today, unless it's tomorrow's). */
+function untilText(ctx: Ctx, e: AgendaEvent, day: string | null): string | null {
+  return e.date < (day ?? dayOf(ctx.now)) ? untilDay(ctx, e) : null;
 }
 
-function drawRow(g: Graphics, ctx: Ctx, e: AgendaEvent, row: { x: number; y: number; w: number; h: number }, s: { text: number; detail: number; whenW: number }, detailed: boolean, grouped: boolean): void {
+function drawRow(g: Graphics, ctx: Ctx, e: AgendaEvent, row: { x: number; y: number; w: number; h: number }, s: { text: number; detail: number; whenW: number }, detailed: boolean, day: string | null): void {
   const { kit, theme } = ctx;
   const off = e.cancelled || e.postponed;
   const lineH = detailed ? row.h * 0.52 : row.h;
@@ -77,8 +78,8 @@ function drawRow(g: Graphics, ctx: Ctx, e: AgendaEvent, row: { x: number; y: num
   const x0 = row.x + iconBox + gap;
   const right = row.x + row.w;
   const status = statusOf(ctx, e);
-  const when = rowWhen(ctx, e, grouped);
-  const until = untilText(ctx, e);
+  const when = rowWhen(ctx, e, day);
+  const until = untilText(ctx, e, day);
   const price = priceText(ctx, e.price);
   const bold = { size: s.text, family: theme.fonts.sansBold };
   const titleFont = { size: s.text, family: detailed ? theme.fonts.sansBold : theme.fonts.sans, color: off ? theme.colors.inkFaint : theme.colors.ink };
@@ -94,11 +95,13 @@ function drawRow(g: Graphics, ctx: Ctx, e: AgendaEvent, row: { x: number; y: num
     const extras = [
       status ?? (price ? { text: price, color: e.price?.free ? theme.colors.ok : theme.colors.inkDim } : null),
       until ? { text: until, color: theme.colors.inkDim } : null,
-      e.venue && row.w >= 620 ? { text: e.venue, color: theme.colors.inkFaint } : null,
-    ].filter((x): x is { text: string; color: string } => !!x);
+      e.venue && row.w >= 620 ? { text: e.venue, color: theme.colors.inkFaint, yields: true } : null,
+    ].filter((x): x is { text: string; color: string; yields?: boolean } => !!x);
+    // The venue only beside a title it leaves whole: what's on reads before where.
+    const titleW = kit.measureTracked(g, e.title, titleFont);
     for (const x of extras) {
       const w = kit.measureTracked(g, x.text, small);
-      if (end - w - gap < tx + minTitle) continue;
+      if (end - w - gap < tx + (x.yields ? titleW : minTitle)) continue;
       kit.drawTracked(g, x.text, end, base(small.size), { ...small, color: x.color, align: 'right' });
       end -= w + gap;
     }
@@ -164,6 +167,9 @@ function render(g: Graphics, ctx: Ctx): void {
   const days = new Set(all.map((e) => dayOfEvent(e, today)));
   const flat = listLayout(col, Math.ceil(all.length / columns), options, { sizes: SIZES, auto });
   const grouped = options.when !== 'today' && options.when !== 'tomorrow' && days.size > 1 && flat.rows.length >= 4;
+  // The day the rows' times are on, when it's said above them: each heading's, or the whole list's.
+  const oneDay = options.when === 'today' || options.when === 'tomorrow' ? windowOf(options.when, now).from : null;
+  const shownDay = grouped ? today : oneDay;
   const items: Item[] = [];
   if (grouped) {
     let last = '';
@@ -194,7 +200,7 @@ function render(g: Graphics, ctx: Ctx): void {
   const detailed = plan.layout === 'detailed';
   const text = Math.round(Math.max(11, detailed ? plan.rowH * 0.32 : plan.textSize));
   const detail = Math.round(Math.max(10, detailed ? plan.rowH * 0.24 : plan.detailSize));
-  const whenW = detailed ? 0 : Math.max(0, ...events.map((e) => kit.measureTracked(g, rowWhen(ctx, e, grouped), { size: text, family: theme.fonts.sansBold })));
+  const whenW = detailed ? 0 : Math.max(0, ...events.map((e) => kit.measureTracked(g, rowWhen(ctx, e, shownDay), { size: text, family: theme.fonts.sansBold })));
   cols.forEach((c, ci) => {
     const dx = ci * (col.w + colGap);
     c.forEach((it, i) => {
@@ -205,7 +211,7 @@ function render(g: Graphics, ctx: Ctx): void {
         kit.drawTracked(g, kit.truncate(g, dayHeading(ctx, it.day, now), r.w, font), r.x, r.y + r.h * 0.62 + size * 0.36, font);
         return;
       }
-      drawRow(g, ctx, it.e, r, { text, detail, whenW }, detailed, grouped);
+      drawRow(g, ctx, it.e, r, { text, detail, whenW }, detailed, shownDay);
       const next = c[i + 1];
       if (next && 'e' in next) {
         g.fillStyle = theme.colors.surfaceEdge;

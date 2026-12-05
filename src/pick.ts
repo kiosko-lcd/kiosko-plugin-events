@@ -144,6 +144,15 @@ export function nextShow(e: AgendaEvent, now: number): AgendaEvent {
   return e;
 }
 
+/**
+ * A run in a window that starts on a later day (tomorrow's, the weekend's):
+ * as its first performance in it, not today's.
+ */
+export function showFrom(e: AgendaEvent, day: string): AgendaEvent {
+  if (!isRun(e) || e.date >= day || day > e.endDate!) return e;
+  return { ...e, date: day, start: instantOf(day, hourOf(e.start)) };
+}
+
 /** Over: past its last day, or a timed event whose last performance started long enough ago. */
 export function isOver(e: AgendaEvent, now: number): boolean {
   if ((e.endDate ?? e.date) < dayOf(now)) return true;
@@ -158,7 +167,7 @@ export function pickEvents(data: EventsData | undefined, o: PickOptions, now: nu
   const win = windowOf(o.when, now);
   const kinds = (o.categories ?? []) as Category[];
   return data.events
-    .map((e) => nextShow(e, now))
+    .map((e) => (win.from > dayOf(now) ? showFrom(nextShow(e, now), win.from) : nextShow(e, now)))
     .filter((e) => {
     if (isOver(e, now)) return false;
     if (e.date > win.to || (e.endDate ?? e.date) < win.from) return false;

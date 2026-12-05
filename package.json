@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-events",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "What's on near you, on the panel: concerts, theatre, dance, festivals and plans for children, this weekend or in the coming days, with the date, time, venue and price; the next dates of the artists you follow with a countdown, and an alert when they announce one near you or their tickets go on sale. Basque Country and Navarre through Kulturklik and Open Data Euskadi, and Murcia through its city council's agenda, with no key; anywhere Ticketmaster sells, with a free key of your own.",
   "type": "module",
   "license": "MIT",
