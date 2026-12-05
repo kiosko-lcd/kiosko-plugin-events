@@ -16,7 +16,7 @@ import type { AgendaEvent, Category, EventsData } from './types.ts';
 /** A timed event with no end is taken as over this long after it starts. */
 export const STARTED_FOR_MS = 90 * 60_000;
 
-export const WHEN = ['soon', 'today', 'weekend'] as const;
+export const WHEN = ['soon', 'today', 'tomorrow', 'weekend'] as const;
 export type When = (typeof WHEN)[number];
 
 export const whenField = t.enum(WHEN, {
@@ -25,6 +25,7 @@ export const whenField = t.enum(WHEN, {
   labels: {
     soon: L('Coming up', 'Próximamente', 'Demnächst', '即将举行', '即將舉行'),
     today: L('Today', 'Hoy', 'Heute', '今天', '今天'),
+    tomorrow: L('Tomorrow', 'Mañana', 'Morgen', '明天', '明天'),
     weekend: L('This weekend', 'Este fin de semana', 'Dieses Wochenende', '本周末', '本週末'),
   },
   help: L(
@@ -108,6 +109,10 @@ export function matchWords(title: string, filter: string[] | string | undefined)
 export function windowOf(when: When, now: number): { from: string; to: string } {
   const today = dayOf(now);
   if (when === 'today') return { from: today, to: today };
+  if (when === 'tomorrow') {
+    const next = addDays(today, 1);
+    return { from: next, to: next };
+  }
   if (when === 'weekend') {
     const w = weekendOf(now);
     return { from: w.from < today ? today : w.from, to: w.to };

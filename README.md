@@ -36,7 +36,7 @@ Your place in **Settings**. Around it, in **Settings → Data sources → Events
 
 ### What's on — `events/upcoming`
 
-Soonest first, under each day's heading: the kind of event (an icon), the time, the title, the price and, on a wide tile, the venue; two lines on a tall tile, with the town and how far it is. **Coming up**, **today** or **this weekend** (Friday to Sunday; from Monday to Thursday, the coming one). A play or a concert on a few days in a row shows at its next performance. Your artists' dates are marked in the accent colour; a cancelled one is struck through. On a long bar it spreads over columns, so the rows stay readable across the room.
+Soonest first, under each day's heading: the kind of event (an icon), the time, the title, the price and, on a wide tile, the venue; two lines on a tall tile, with the town and how far it is. **Coming up**, **today**, **tomorrow** or **this weekend** (Friday to Sunday; from Monday to Thursday, the coming one). Two of them in one tile take turns: today and tomorrow, each with letters as big as its own day allows. A play or a concert on a few days in a row shows at its next performance. Your artists' dates are marked in the accent colour; a cancelled one is struck through. On a long bar it spreads over columns, so the rows stay readable across the room.
 
 Filters, each tile its own: only some **kinds** (concerts, theatre, dance, exhibitions, children, festivals, films, talks, fairs, sport), **only free**, **at most this price**, **venues or towns** (`Kafe Antzokia, Getxo` or `!Bilborock`, with the venues it has seen offered as you type) and **words in the title** (`jazz, flamenco` or `!taller`).
 
