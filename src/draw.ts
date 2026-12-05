@@ -165,6 +165,9 @@ export function drawCategory(g: Graphics, c: Category, cx: number, cy: number, s
 export const TODAY = L('today', 'hoy', 'heute', '今天', '今天');
 export const TOMORROW = L('tomorrow', 'mañana', 'morgen', '明天', '明天');
 const UNTIL = L('until {day}', 'hasta el {day}', 'bis {day}', '至 {day}', '至 {day}');
+
+/** "until 14 Dec": what is already on, by its last day. */
+export const untilDay = (ctx: Ctx, e: AgendaEvent) => ctx.t(UNTIL).replace('{day}', dayLabel(e.endDate ?? e.date, intlLocale(ctx.locale), { weekday: false }));
 const FREE = L('Free', 'Gratis', 'Frei', '免费', '免費');
 export const CANCELLED = L('cancelled', 'cancelado', 'abgesagt', '已取消', '已取消');
 export const POSTPONED = L('postponed', 'aplazado', 'verschoben', '已延期', '已延期');
@@ -185,7 +188,7 @@ export function whenParts(ctx: Ctx, e: AgendaEvent, now: number, o: { long?: boo
   const today = dayOf(now);
   const time = e.timed ? ctx.fmt.time(e.start) : undefined;
   const locale = intlLocale(ctx.locale);
-  if (e.date < today) return { day: ctx.t(UNTIL).replace('{day}', dayLabel(e.endDate ?? e.date, locale, { weekday: false })) };
+  if (e.date < today) return { day: untilDay(ctx, e) };
   const d = daysBetween(today, e.date);
   const day = d === 0 ? ctx.t(TODAY) : d === 1 ? ctx.t(TOMORROW) : d < 7 ? (o.long ? dayLabel(e.date, locale) : weekdayLabel(e.date, locale)) : dayLabel(e.date, locale, { weekday: !!o.long });
   return { day, ...(time ? { time } : {}) };

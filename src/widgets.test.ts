@@ -75,6 +75,32 @@ test('tomorrow: only the next day, said above the list; nothing on it is said so
   assert.match(renderWidget(upcoming, { now: NOW, locale: 'en', size: { w: 600, h: 400 }, options: { when: 'tomorrow' }, sources: sources(base()) }).texts.join(' '), new RegExp((NOTHING.tomorrow as Record<string, string>).en!));
 });
 
+test('a list of one day says the day above it: the rows, only the time; a run, that day\'s performance', () => {
+  const run = ev('run', { start: at(2026, 12, 4, 19, 30), endDate: '2026-12-06' });
+  const gig = ev('gig', { start: at(2026, 12, 5, 11) });
+  const expo = ev('expo', { start: at(2026, 11, 20), timed: false, endDate: '2026-12-20' });
+  const d = base({ events: [run, gig, expo] });
+  assert.deepEqual(pickEvents(d, { when: 'tomorrow' }, NOW).map((e) => [e.key, e.start]), [['expo', expo.start], ['gig', gig.start], ['run', at(2026, 12, 5, 19, 30)]]);
+  assert.deepEqual(pickEvents(d, { when: 'today' }, NOW).map((e) => [e.key, e.start]), [['expo', expo.start], ['run', at(2026, 12, 4, 19, 30)]]);
+  for (const size of [{ w: 600, h: 400 }, { w: 900, h: 200 }]) {
+    const texts = renderWidget(upcoming, { now: NOW, locale: 'es', size, options: { when: 'tomorrow' }, sources: sources(d) }).texts.map(sp);
+    const all = texts.join(' | ');
+    assert.ok(texts.includes('11:00') && texts.includes('19:30'), all);
+    assert.ok(!texts.some((t) => /^mañana\b/.test(t)), all);
+    assert.ok(texts.some((t) => t.startsWith('hasta el ')), all);
+    const today = renderWidget(upcoming, { now: NOW, locale: 'es', size, options: { when: 'today' }, sources: sources(d) }).texts.map(sp);
+    assert.ok(today.includes('19:30') && !today.includes('hoy'), today.join(' | '));
+  }
+});
+
+test('one line: the venue only beside a title it leaves whole', () => {
+  const long = ev('long', { title: 'Inauguración del Gran Árbol de Navidad', venue: 'Centro de Visitantes de Monteagudo', start: at(2026, 12, 5, 19) });
+  const short = ev('short', { title: 'Coro', venue: 'Plaza Circular', start: at(2026, 12, 5, 20) });
+  const texts = renderWidget(upcoming, { now: NOW, locale: 'es', size: { w: 800, h: 160 }, options: { when: 'tomorrow', layout: 'one-line' }, sources: sources(base({ events: [long, short] })) }).texts;
+  assert.ok(texts.includes(long.title) && !texts.includes(long.venue!), texts.join(' | '));
+  assert.ok(texts.includes('Plaza Circular'), texts.join(' | '));
+});
+
 test('the filters: kind, free, price, venue or town, words', () => {
   const d = demo('en');
   const titles = (o: Parameters<typeof pickEvents>[1]) => pickEvents(d, o, NOW).map((e) => e.title);
