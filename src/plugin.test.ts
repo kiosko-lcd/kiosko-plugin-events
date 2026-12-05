@@ -9,7 +9,7 @@ const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, imp
 
 test('one version everywhere: package.json, the manifest, the plugin and its User-Agent', () => {
   const pkg = json('package.json');
-  assert.equal(pkg.version, '0.1.0');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.equal(plugin.version, pkg.version);
   assert.equal(json('kiosko-manifest.json').version, pkg.version);
   assert.equal(VERSION, pkg.version);
@@ -18,8 +18,8 @@ test('one version everywhere: package.json, the manifest, the plugin and its Use
   assert.deepEqual(pkg.kiosko.languages, plugin.languages);
 });
 
-test('it contacts the Basque open data, Ticketmaster and their pictures’ hosts, nothing else', () => {
-  assert.deepEqual(plugin.permissions, { network: ['api.euskadi.eus', 'opendata.euskadi.eus', 'app.ticketmaster.com', 's1.ticketm.net'] });
+test('it contacts the Basque open data, Murcia’s agenda, Ticketmaster and their pictures’ hosts, nothing else', () => {
+  assert.deepEqual(plugin.permissions, { network: ['api.euskadi.eus', 'opendata.euskadi.eus', 'eventos.murcia.es', 'app.ticketmaster.com', 's1.ticketm.net'] });
   assert.deepEqual(plugin.languages, ['en', 'es', 'de', 'zh-Hant', 'zh-Hans']);
 });
 

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eventos//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Eventos
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:20261209173000Z-163323@eventos.murcia.es
+DTSTAMP:20261209T173000Z
+DTSTART:20261209T173000Z
+DTEND:20261209T190000Z
+SUMMARY:Ciclo de conferencias 'La vida nueva: una revisión histórico artística de la infancia'
+DESCRIPTION:http://eventos.murcia.es/event_detail/163323
+LOCATION:Museo de la Ciudad\, Plaza Agustinas\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261210173000Z-163329@eventos.murcia.es
+DTSTAMP:20261210T173000Z
+DTSTART:20261210T173000Z
+DTEND:20261210T190000Z
+SUMMARY:Ciclo de conferencias 'La vida nueva: una revisión histórico artística de la infancia'
+DESCRIPTION:http://eventos.murcia.es/event_detail/163329
+LOCATION:Museo de la Ciudad\, Plaza Agustinas\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261120100000Z-163307@eventos.murcia.es
+DTSTAMP:20261120T100000Z
+DTSTART:20261120T100000Z
+DTEND:20270110T130000Z
+SUMMARY:Exposición 'Había una vez un principito...'. Traducción del texto e ilustraciones, Carmen Artigas
+DESCRIPTION:http://eventos.murcia.es/event_detail/163307
+LOCATION:Ayuntamiento de Murcia\, Glorieta de España\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261104190000Z-161356@eventos.murcia.es
+DTSTAMP:20261104T190000Z
+DTSTART:20261104T190000Z
+DTEND:20261115T130000Z
+SUMMARY:Exposición 'Titeremurcia, 25 años de historia'
+DESCRIPTION:http://eventos.murcia.es/event_detail/161356
+LOCATION:Museo de la Ciudad\, Plaza Agustinas\, Murcia\, España
+END:VEVENT
+END:VCALENDAR

@@ -6,9 +6,10 @@
  * Light on the services. Kiosko reads the source every half hour, but each
  * question is only asked again when it is due:
  *
- * - each provider's agenda: Kulturklik every 12 h, Ticketmaster every 6 h,
- *   the tourism agenda once a day (and only downloaded if it changed); at
- *   once when the place, the radius, the days or the kinds change;
+ * - each provider's agenda: Kulturklik every 12 h, Murcia's agenda and
+ *   Ticketmaster every 6 h, the tourism agenda once a day (and only
+ *   downloaded if it changed); at once when the place, the radius, the days
+ *   or the kinds change;
  * - each followed name, at each provider that searches by name: every 12 h,
  *   at most a dozen names a read (the rest, half an hour later);
  * - after a failure: in half an hour, or when the service said to come back,
@@ -120,6 +121,7 @@ export const sourceOptions = t.object({
       labels: {
         kulturklik: L('Kulturklik (Basque Country and Navarre)', 'Kulturklik (Euskadi y Navarra)', 'Kulturklik (Baskenland und Navarra)', 'Kulturklik（巴斯克地区和纳瓦拉）', 'Kulturklik（巴斯克地區和納瓦拉）'),
         euskadi: L('Basque tourism agenda (fiestas)', 'Agenda turística de Euskadi (fiestas)', 'Tourismuskalender Baskenland (Feste)', '巴斯克旅游日历（节庆）', '巴斯克旅遊日曆（節慶）'),
+        murcia: L('Murcia city council’s agenda', 'Agenda del Ayuntamiento de Murcia', 'Veranstaltungskalender der Stadt Murcia', '穆尔西亚市政府活动日历', '穆爾西亞市政府活動日曆'),
         ticketmaster: L('Ticketmaster (with a key)', 'Ticketmaster (con clave)', 'Ticketmaster (mit Schlüssel)', 'Ticketmaster（需密钥）', 'Ticketmaster（需金鑰）'),
       },
     }),
@@ -249,7 +251,7 @@ export async function readEvents(o: ReadEvents): Promise<EventsData> {
       }
       if (o.signal?.aborted) break;
       try {
-        const events = await p.agenda(http, { place, radiusKm: opt.radiusKm, from: today, to, categories, now: o.now, ...(key ? { key } : {}), ...(o.signal ? { signal: o.signal } : {}), ...(o.log ? { log: o.log } : {}) });
+        const events = await p.agenda(http, { place, radiusKm: opt.radiusKm, from: today, to, categories, now: o.now, ...(key ? { key } : {}), ...(was?.events.length ? { previous: was.events } : {}), ...(o.signal ? { signal: o.signal } : {}), ...(o.log ? { log: o.log } : {}) });
         k.agenda[p.id] = { sig, at: o.now, nextAt: o.now + p.agendaMs, events };
       } catch (err) {
         const message = errorText(err);
@@ -368,11 +370,11 @@ export const agendaSource = defineSource({
   id: 'agenda',
   name: L('Events', 'Eventos', 'Veranstaltungen', '活动', '活動'),
   description: L(
-    'What’s on around your place for the next days, from Kulturklik and Euskadi’s tourism agenda (Basque Country and Navarre, no key) and Ticketmaster (anywhere, with a free key), merged; and the next dates of the artists and shows you follow. Each source is asked a few times a day.',
-    'Lo que hay cerca de tu lugar en los próximos días, de Kulturklik y la agenda turística de Euskadi (Euskadi y Navarra, sin clave) y de Ticketmaster (en cualquier sitio, con una clave gratuita), unificado; y las próximas fechas de los artistas y espectáculos que sigues. Cada fuente se consulta unas pocas veces al día.',
-    'Was in den nächsten Tagen in deiner Nähe los ist, aus Kulturklik und dem baskischen Tourismuskalender (Baskenland und Navarra, ohne Schlüssel) und von Ticketmaster (überall, mit einem kostenlosen Schlüssel), zusammengeführt; und die nächsten Termine der Künstler und Shows, denen du folgst. Jede Quelle wird nur ein paarmal am Tag gefragt.',
-    '你所在位置附近未来几天的活动，来自 Kulturklik 和巴斯克旅游日历（巴斯克地区和纳瓦拉，无需密钥）以及 Ticketmaster（各地，需免费密钥），合并去重；还有你关注的艺人和节目的下一场演出。每个数据源每天只查询几次。',
-    '你所在位置附近未來幾天的活動，來自 Kulturklik 和巴斯克旅遊日曆（巴斯克地區和納瓦拉，無需金鑰）以及 Ticketmaster（各地，需免費金鑰），合併去重；還有你關注的藝人和節目的下一場演出。每個資料來源每天只查詢幾次。',
+    'What’s on around your place for the next days, from Kulturklik and Euskadi’s tourism agenda (Basque Country and Navarre) and Murcia city council’s agenda (Murcia), with no key, and from Ticketmaster (anywhere, with a free key), merged; and the next dates of the artists and shows you follow. Each source is asked a few times a day.',
+    'Lo que hay cerca de tu lugar en los próximos días, de Kulturklik y la agenda turística de Euskadi (Euskadi y Navarra) y de la agenda del Ayuntamiento de Murcia (Murcia), sin clave, y de Ticketmaster (en cualquier sitio, con una clave gratuita), unificado; y las próximas fechas de los artistas y espectáculos que sigues. Cada fuente se consulta unas pocas veces al día.',
+    'Was in den nächsten Tagen in deiner Nähe los ist, aus Kulturklik und dem baskischen Tourismuskalender (Baskenland und Navarra) und dem Veranstaltungskalender der Stadt Murcia (Murcia), ohne Schlüssel, und von Ticketmaster (überall, mit einem kostenlosen Schlüssel), zusammengeführt; und die nächsten Termine der Künstler und Shows, denen du folgst. Jede Quelle wird nur ein paarmal am Tag gefragt.',
+    '你所在位置附近未来几天的活动，来自 Kulturklik 和巴斯克旅游日历（巴斯克地区和纳瓦拉）、穆尔西亚市政府活动日历（穆尔西亚），均无需密钥，以及 Ticketmaster（各地，需免费密钥），合并去重；还有你关注的艺人和节目的下一场演出。每个数据源每天只查询几次。',
+    '你所在位置附近未來幾天的活動，來自 Kulturklik 和巴斯克旅遊日曆（巴斯克地區和納瓦拉）、穆爾西亞市政府活動日曆（穆爾西亞），均無需金鑰，以及 Ticketmaster（各地，需免費金鑰），合併去重；還有你關注的藝人和節目的下一場演出。每個資料來源每天只查詢幾次。',
   ),
   options: sourceOptions,
   intervalMs: 30 * MIN,

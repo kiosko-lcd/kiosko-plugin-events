@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eventos//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Eventos
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:20261205190000Z-162205@eventos.murcia.es
+DTSTAMP:20261205T190000Z
+DTSTART:20261205T190000Z
+DTEND:20261205T200000Z
+SUMMARY:'Yo soy Eliseo'. Concierto lírico escénico
+DESCRIPTION:http://eventos.murcia.es/event_detail/162205
+LOCATION:Auditorio Municipal Miguel Ángel Clares\, Calle Ramón Gaya\, Algezares\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261205190000Z-163882@eventos.murcia.es
+DTSTAMP:20261205T190000Z
+DTSTART:20261205T190000Z
+DTEND:20261205T200000Z
+SUMMARY:'Mixtura'. Carolina Palencia y Juan José Robles
+DESCRIPTION:http://eventos.murcia.es/event_detail/163882
+LOCATION:Centro Cultural de Cobatillas\, Calle C-0 Sector Npo Cobatil\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261205210000Z-163958@eventos.murcia.es
+DTSTAMP:20261205T210000Z
+DTSTART:20261205T210000Z
+DTEND:20261205T220000Z
+SUMMARY:Concierto de El Raspa en La Glorieta
+DESCRIPTION:http://eventos.murcia.es/event_detail/163958
+LOCATION:Glorieta de España\, Murcia
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227183000Z-163665@eventos.murcia.es
+DTSTAMP:20261227T183000Z
+DTSTART:20261227T183000Z
+DTEND:20261227T200000Z
+SUMMARY:Sones Navideños. Actuación de Christmas Jazz Band &amp; José Blaya
+DESCRIPTION:http://eventos.murcia.es/event_detail/163665
+LOCATION:Plaza del Cardenal Belluga\, Murcia
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116190000Z-163163@eventos.murcia.es
+DTSTAMP:20270116T190000Z
+DTSTART:20270116T190000Z
+DTEND:20270116T203000Z
+SUMMARY:Carlos Núñez. 30º Aniversario Grammy 'Santiago'
+DESCRIPTION:http://eventos.murcia.es/event_detail/163163
+LOCATION:Teatro Circo\, Calle Enrique Villar\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261202110000Z-163962@eventos.murcia.es
+DTSTAMP:20261202T110000Z
+DTSTART:20261202T110000Z
+DTEND:20261206T190000Z
+SUMMARY:Programa de Navidad y Reyes
+DESCRIPTION:http://eventos.murcia.es/event_detail/163962
+LOCATION:Glorieta de España\, Gta. de España\, 30004 Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261121190000Z-161298@eventos.murcia.es
+DTSTAMP:20261121T190000Z
+DTSTART:20261121T190000Z
+DTEND:20261121T200000Z
+SUMMARY:Steve Wynn &amp; Juana Everett
+DESCRIPTION:http://eventos.murcia.es/event_detail/161298
+LOCATION:Teatro Bernal\, Calle Lorca\, El Palmar\, España
+END:VEVENT
+END:VCALENDAR

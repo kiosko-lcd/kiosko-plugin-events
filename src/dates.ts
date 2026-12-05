@@ -63,6 +63,18 @@ export function instantOf(day: string, time: string | undefined, tz?: string): n
   }
 }
 
+/**
+ * The local day and time of an instant in a time zone: 19:00 UTC on 9
+ * December is "2026-12-09" at "20:00" in Europe/Madrid. For the sources that
+ * give instants (an iCalendar's `...Z`) where the plugin keeps the venue's
+ * day and time.
+ */
+export function localIn(at: number, tz: string): { day: string; time: string } {
+  const parts = dateFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(at));
+  const v = (t: string) => parts.find((p) => p.type === t)?.value ?? '00';
+  return { day: `${v('year')}-${v('month')}-${v('day')}`, time: `${v('hour')}:${v('minute')}` };
+}
+
 /** Whether a string is a day the plugin can use (YYYY-MM-DD). */
 export const isDay = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 

@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eventos//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Eventos
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:20261211190000Z-162375@eventos.murcia.es
+DTSTAMP:20261211T190000Z
+DTSTART:20261211T190000Z
+DTEND:20261211T200000Z
+SUMMARY:'Verborrea'. Con Javier Cámara, Israel Elejalde, Marta Nieto y Emilio Tomé
+DESCRIPTION:http://eventos.murcia.es/event_detail/162375
+LOCATION:Teatro Romea\, Plaza Julián Romea\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261212110000Z-162383@eventos.murcia.es
+DTSTAMP:20261212T110000Z
+DTSTART:20261212T110000Z
+DTEND:20261212T120000Z
+SUMMARY:'The Three Little Pigs' (Los Tres Cerditos)
+DESCRIPTION:http://eventos.murcia.es/event_detail/162383
+LOCATION:Teatro Romea\, Plaza Julián Romea\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261212190000Z-162675@eventos.murcia.es
+DTSTAMP:20261212T190000Z
+DTSTART:20261212T190000Z
+DTEND:20261212T200000Z
+SUMMARY:'Ronem Ram' (Varios pases, aforo reducido)
+DESCRIPTION:http://eventos.murcia.es/event_detail/162675
+LOCATION:Auditorio Municipal de Guadalupe\, Calle Francisco Pizarro\, Guadalupe\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129190000Z-162717@eventos.murcia.es
+DTSTAMP:20270129T190000Z
+DTSTART:20270129T190000Z
+DTEND:20270129T200000Z
+SUMMARY:'Sexy Ubú' (Make Ubú Great Again)
+DESCRIPTION:http://eventos.murcia.es/event_detail/162717
+LOCATION:Auditorio Municipal de Guadalupe\, Calle Francisco Pizarro\, Guadalupe\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261204190000Z-161473@eventos.murcia.es
+DTSTAMP:20261204T190000Z
+DTSTART:20261204T190000Z
+DTEND:20261204T200000Z
+SUMMARY:'Algas'. Dirección: Joaquín Lisón
+DESCRIPTION:http://eventos.murcia.es/event_detail/161473
+LOCATION:Teatro Romea\, Plaza Julián Romea\, Murcia\, España
+END:VEVENT
+BEGIN:VEVENT
+UID:20261204183000Z-163852@eventos.murcia.es
+DTSTAMP:20261204T183000Z
+DTSTART:20261204T183000Z
+DTEND:20261204T193000Z
+SUMMARY:P.E.M. (Policía Especial para Mujeres). Teatro en Beniaján
+DESCRIPTION:http://eventos.murcia.es/event_detail/163852
+LOCATION:Centro Cultural de Beniaján\, Calle Instituto\, Beniaján\, España
+END:VEVENT
+END:VCALENDAR

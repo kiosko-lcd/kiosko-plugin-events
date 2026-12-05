@@ -14,6 +14,14 @@ The events this plugin shows come from:
   "Kulturklik · Turismo Euskadi · Open Data Euskadi". The pictures of
   Kulturklik's events are served from opendata.euskadi.eus with the events.
 
+- The agenda of the Ayuntamiento de Murcia (https://eventos.murcia.es), through
+  the iCalendar feeds it publishes for use from other applications
+  (https://eventos.murcia.es/kml.html), and the description its events' pages
+  give search engines (schema.org JSON-LD), for their pictures and prices.
+  Its licence could not be checked (the site's legal page needs JavaScript);
+  the widgets credit it as "Ayuntamiento de Murcia (eventos.murcia.es)". The
+  pictures are served from eventos.murcia.es with the events.
+
 - Ticketmaster's Discovery API (https://developer.ticketmaster.com), only
   with a key of the user's own, under its terms of use
   (https://developer.ticketmaster.com/support/terms-of-use/). Event content
@@ -29,6 +37,12 @@ data:
   euskadi-tourism-agenda.json: answers of the Kulturklik API and the tourism
   agenda recorded on 4 December 2026 (scripts/capture.ts), trimmed to their
   first 30 events. CC BY 4.0, Basque Government / Open Data Euskadi.
+- murcia-upcoming.ics, murcia-musica.ics, murcia-teatro.ics and
+  murcia-exposiciones.ics: feeds of the Ayuntamiento de Murcia's agenda
+  (eventos.murcia.es) saved on 5 December 2026, trimmed to a few events each.
+  murcia-event-162370.html: one event's page, trimmed to its head and its
+  JSON-LD; its inline data, which carries the organiser's contact, is
+  replaced by made-up values. The Ayuntamiento de Murcia's data.
 - ticketmaster-docs-events.json and ticketmaster-docs-event.json: the example
   answers of Ticketmaster's Discovery API v2 documentation
   (https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/),
