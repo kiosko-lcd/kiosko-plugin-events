@@ -1,9 +1,10 @@
 /**
  * What a provider of events does for the source: the agenda around a place
  * for the next days, and the dates of one artist or show the user follows.
- * One module per provider (Kulturklik, Euskadi's tourism agenda,
- * Ticketmaster today; a city's open agenda, Madrid's or Barcelona's, could
- * follow), all answering in the plugin's own shape (types.ts). A provider
+ * One module per provider (Kulturklik, Euskadi's tourism agenda, the
+ * Ayuntamiento de Murcia's agenda, Ticketmaster today; another city's open
+ * agenda, Madrid's or Barcelona's, could follow), all answering in the
+ * plugin's own shape (types.ts). A provider
  * says where it has events, so it is only asked when the user's circle
  * reaches there.
  */
@@ -22,6 +23,8 @@ export interface AgendaAsk {
   now: number;
   /** The provider's key, when it needs one. */
   key?: string;
+  /** What it answered last time (kept by the source across restarts), for what it looks up event by event (Murcia's pictures). */
+  previous?: RawEvent[];
   signal?: AbortSignal;
   log?: (msg: string) => void;
 }

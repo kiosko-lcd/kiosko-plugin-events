@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { renderWidget, tapWidget, widgetState } from '@kiosko/sdk/testing';
 import { ADD_ARTISTS, artists, pickFollowed } from './artists.ts';
 import { demoEvents } from './demo.ts';
-import { countdown, money } from './draw.ts';
+import { countdown, credits, money } from './draw.ts';
 import { isOver, matchWords, nextShow, pickEvents, windowOf } from './pick.ts';
 import { SOURCE } from './source.ts';
 import { slideAt, slidesOf, spotlight } from './spotlight.ts';
@@ -42,6 +42,16 @@ test('what’s on: grouped by day, the time, the title, the price; the credit th
   assert.ok(r.texts.includes('18–22 €'));
   assert.ok(r.texts.includes('cancelado'));
   assert.ok(r.texts.includes('Kulturklik · Turismo Euskadi · Open Data Euskadi'));
+});
+
+test('the credit Murcia’s agenda asks for, long and short, with the others', () => {
+  assert.deepEqual(credits(['murcia']), { long: 'Ayuntamiento de Murcia (eventos.murcia.es)', short: 'Ayto. de Murcia' });
+  assert.deepEqual(credits(['murcia', 'ticketmaster']), { long: 'Ayuntamiento de Murcia (eventos.murcia.es) · Ticketmaster', short: 'Ayto. de Murcia · Ticketmaster' });
+  const events = [ev('murcia:162370', { start: NOW + 2 * H, title: 'La Bella Durmiente', sources: ['murcia'], venue: 'Teatro Romea', town: 'Murcia', km: 0 })];
+  const wide = renderWidget(upcoming, { now: NOW, locale: 'es', size: { w: 600, h: 320 }, sources: sources(base({ credits: ['murcia'], events })) });
+  assert.ok(wide.texts.includes('Ayuntamiento de Murcia (eventos.murcia.es)'), wide.texts.join(' | '));
+  const narrow = renderWidget(upcoming, { now: NOW, locale: 'es', size: { w: 240, h: 320 }, sources: sources(base({ credits: ['murcia'], events })) });
+  assert.ok(narrow.texts.includes('Ayto. de Murcia'), narrow.texts.join(' | '));
 });
 
 test('this weekend: Friday to Sunday, said above the list', () => {

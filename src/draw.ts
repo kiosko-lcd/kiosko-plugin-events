@@ -242,14 +242,16 @@ export function priceText(ctx: Ctx, p: Price | undefined): string | undefined {
 
 /**
  * The credit the sources ask for: "Kulturklik · Turismo Euskadi · Open Data
- * Euskadi · Ticketmaster", and a shorter one for a narrow tile.
+ * Euskadi · Ayuntamiento de Murcia (eventos.murcia.es) · Ticketmaster", and
+ * a shorter one for a narrow tile.
  */
 export function credits(ids: ProviderId[]): { long: string; short: string } {
   const basque = [ids.includes('kulturklik') ? 'Kulturklik' : '', ids.includes('euskadi') ? 'Turismo Euskadi' : ''].filter(Boolean);
+  const murcia = ids.includes('murcia');
   const tm = ids.includes('ticketmaster') ? ['Ticketmaster'] : [];
   return {
-    long: [...basque, ...(basque.length ? ['Open Data Euskadi'] : []), ...tm].join(' · '),
-    short: [...(ids.includes('kulturklik') ? ['Kulturklik'] : basque.length ? ['Open Data Euskadi'] : []), ...tm].join(' · '),
+    long: [...basque, ...(basque.length ? ['Open Data Euskadi'] : []), ...(murcia ? ['Ayuntamiento de Murcia (eventos.murcia.es)'] : []), ...tm].join(' · '),
+    short: [...(ids.includes('kulturklik') ? ['Kulturklik'] : basque.length ? ['Open Data Euskadi'] : []), ...(murcia ? ['Ayto. de Murcia'] : []), ...tm].join(' · '),
   };
 }
 

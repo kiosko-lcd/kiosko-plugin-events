@@ -1,7 +1,7 @@
 {
   "name": "kiosko-plugin-events",
-  "version": "0.1.0",
-  "description": "What's on near you, on the panel: concerts, theatre, dance, festivals and plans for children, this weekend or in the coming days, with the date, time, venue and price; the next dates of the artists you follow with a countdown, and an alert when they announce one near you or their tickets go on sale. Basque Country and Navarre through Kulturklik and Open Data Euskadi, with no key; anywhere Ticketmaster sells, with a free key of your own.",
+  "version": "0.1.1",
+  "description": "What's on near you, on the panel: concerts, theatre, dance, festivals and plans for children, this weekend or in the coming days, with the date, time, venue and price; the next dates of the artists you follow with a countdown, and an alert when they announce one near you or their tickets go on sale. Basque Country and Navarre through Kulturklik and Open Data Euskadi, and Murcia through its city council's agenda, with no key; anywhere Ticketmaster sells, with a free key of your own.",
   "type": "module",
   "license": "MIT",
   "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
@@ -21,7 +21,8 @@
     "open-data-euskadi",
     "ticketmaster",
     "bilbao",
-    "basque-country"
+    "basque-country",
+    "murcia"
   ],
   "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-events#readme",
   "repository": {

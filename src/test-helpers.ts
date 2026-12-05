@@ -1,7 +1,8 @@
 /**
  * For the tests: the sources' real answers (src/fixtures, recorded by
- * scripts/capture.ts; Ticketmaster's are its documentation's examples), and
- * a `fetch` that serves them and keeps what was asked.
+ * scripts/capture.ts; Murcia's saved by hand and trimmed; Ticketmaster's are
+ * its documentation's examples), and a `fetch` that serves them and keeps
+ * what was asked.
  */
 import { readFileSync } from 'node:fs';
 import type { AgendaEvent } from './types.ts';
@@ -10,8 +11,13 @@ import type { AgendaEvent } from './types.ts';
 process.env.TZ = 'Europe/Madrid';
 
 export const fixture = (name: string): unknown => JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8'));
+/** A fixture that isn't JSON (an iCalendar feed, a page), by its file name. */
+export const fixtureText = (file: string): string => readFileSync(new URL(`./fixtures/${file}`, import.meta.url), 'utf8');
 
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...headers } });
+/** An iCalendar answer as a server sends it: lines ended by CRLF. */
+export const calendar = (body: string, status = 200) => new Response(body.replace(/\r?\n/g, '\r\n'), { status, headers: { 'content-type': 'text/calendar; charset=UTF-8' } });
+export const html = (body: string, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
 
 export interface Asked {
   url: URL;

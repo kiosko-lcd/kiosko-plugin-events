@@ -10,10 +10,10 @@
 export const CATEGORIES = ['concert', 'theatre', 'dance', 'exhibition', 'kids', 'festival', 'film', 'talk', 'fair', 'sport', 'other'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const PROVIDER_IDS = ['kulturklik', 'euskadi', 'ticketmaster'] as const;
+export const PROVIDER_IDS = ['kulturklik', 'euskadi', 'murcia', 'ticketmaster'] as const;
 export type ProviderId = (typeof PROVIDER_IDS)[number];
 
-/** A text as a source gives it, in the languages it has: Euskadi's in Spanish and Basque, Ticketmaster's in the venue's. */
+/** A text as a source gives it, in the languages it has: Euskadi's in Spanish and Basque, Murcia's in Spanish, Ticketmaster's in the venue's. */
 export type Texts = Partial<Record<'es' | 'eu' | 'en', string>>;
 
 export interface Price {

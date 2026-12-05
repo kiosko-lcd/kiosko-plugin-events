@@ -32,6 +32,7 @@ async function png(w: number, h: number): Promise<Buffer> {
 test('only over https, from the hosts the plugin declares', () => {
   assert.ok(allowed(URL_OK));
   assert.ok(allowed('https://s1.ticketm.net/dam/a/1/x_RETINA_PORTRAIT_16_9.jpg'));
+  assert.ok(allowed('https://eventos.murcia.es/_files/_event/_162370/_header_img/_246059.jpe'));
   assert.ok(!allowed('http://opendata.euskadi.eus/a.jpg'));
   assert.ok(!allowed('https://example.org/a.jpg'));
   assert.ok(!allowed('file:///etc/passwd'));
