@@ -18,11 +18,13 @@ import type { AgendaEvent, EventsData } from './types.ts';
 export const NOTHING: Record<When, ReturnType<typeof L>> = {
   soon: L('Nothing on around you', 'No hay nada cerca', 'In deiner Nähe ist nichts los', '附近暂无活动', '附近暫無活動'),
   today: L('Nothing on today around you', 'Hoy no hay nada cerca', 'Heute ist in deiner Nähe nichts los', '今天附近没有活动', '今天附近沒有活動'),
+  tomorrow: L('Nothing on tomorrow around you', 'Mañana no hay nada cerca', 'Morgen ist in deiner Nähe nichts los', '明天附近没有活动', '明天附近沒有活動'),
   weekend: L('Nothing on this weekend around you', 'No hay nada cerca este fin de semana', 'Dieses Wochenende ist in deiner Nähe nichts los', '本周末附近没有活动', '本週末附近沒有活動'),
 };
 const HEADER: Record<When, ReturnType<typeof L> | null> = {
   soon: null,
   today: L('Today', 'Hoy', 'Heute', '今天', '今天'),
+  tomorrow: L('Tomorrow', 'Mañana', 'Morgen', '明天', '明天'),
   weekend: L('This weekend', 'Este fin de semana', 'Dieses Wochenende', '本周末', '本週末'),
 };
 
@@ -136,7 +138,7 @@ function render(g: Graphics, ctx: Ctx): void {
   if (!all.length) return drawMessage(g, ctx, ctx.t(NOTHING[options.when]));
 
   let top = box.y;
-  // Today or this weekend: say which days, where there's room.
+  // Today, tomorrow or this weekend: say which days, where there's room.
   const header = HEADER[options.when];
   if (header && box.h >= 150) {
     const size = Math.max(11, Math.min(20, Math.round(box.h * 0.06)));
@@ -161,7 +163,7 @@ function render(g: Graphics, ctx: Ctx): void {
   const today = dayOf(now);
   const days = new Set(all.map((e) => dayOfEvent(e, today)));
   const flat = listLayout(col, Math.ceil(all.length / columns), options, { sizes: SIZES, auto });
-  const grouped = options.when !== 'today' && days.size > 1 && flat.rows.length >= 4;
+  const grouped = options.when !== 'today' && options.when !== 'tomorrow' && days.size > 1 && flat.rows.length >= 4;
   const items: Item[] = [];
   if (grouped) {
     let last = '';

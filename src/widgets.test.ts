@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { renderWidget, tapWidget, widgetState } from '@kiosko/sdk/testing';
 import { ADD_ARTISTS, artists, pickFollowed } from './artists.ts';
 import { demoEvents } from './demo.ts';
+import { addDays, dayOf } from './dates.ts';
 import { countdown, credits, money } from './draw.ts';
 import { isOver, matchWords, nextShow, pickEvents, windowOf } from './pick.ts';
 import { SOURCE } from './source.ts';
@@ -60,6 +61,18 @@ test('this weekend: Friday to Sunday, said above the list', () => {
   assert.ok(!r.texts.includes('Stand-up comedy night'));
   assert.deepEqual(windowOf('weekend', at(2026, 12, 7, 9)), { from: '2026-12-11', to: '2026-12-13' });
   assert.deepEqual(windowOf('weekend', at(2026, 12, 5, 9)), { from: '2026-12-05', to: '2026-12-06' });
+});
+
+test('tomorrow: only the next day, said above the list; nothing on it is said so', () => {
+  assert.deepEqual(windowOf('tomorrow', at(2026, 12, 31, 23, 30)), { from: '2027-01-01', to: '2027-01-01' });
+  const d = demo('en');
+  const next = addDays(dayOf(NOW), 1);
+  const picked = pickEvents(d, { when: 'tomorrow' }, NOW);
+  assert.ok(picked.length > 0);
+  assert.ok(picked.every((e) => e.date <= next && (e.endDate ?? e.date) >= next), picked.map((e) => e.date).join(' '));
+  const r = renderWidget(upcoming, { now: NOW, locale: 'en', size: { w: 600, h: 400 }, options: { when: 'tomorrow' } });
+  assert.ok(r.texts.some((t) => t.startsWith('Tomorrow · ')), r.texts.join(' | '));
+  assert.match(renderWidget(upcoming, { now: NOW, locale: 'en', size: { w: 600, h: 400 }, options: { when: 'tomorrow' }, sources: sources(base()) }).texts.join(' '), new RegExp((NOTHING.tomorrow as Record<string, string>).en!));
 });
 
 test('the filters: kind, free, price, venue or town, words', () => {

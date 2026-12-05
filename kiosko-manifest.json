@@ -9,7 +9,7 @@
     "zh-Hans": "活动",
     "zh-Hant": "活動"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": {
     "en": "What’s on around you: concerts, theatre, dance and plans for the coming days and this weekend, filtered by kind, venue, price and words; and the next dates of the artists you follow, with a countdown and an alert when they announce one near you or its tickets go on sale. From Kulturklik and the Basque tourism agenda (Basque Country and Navarre) and Murcia city council’s agenda (Murcia), with no key, and Ticketmaster (anywhere, with a free key).",
     "es": "Lo que hay cerca de ti: conciertos, teatro, danza y planes de los próximos días y de este fin de semana, filtrados por tipo, sala, precio y palabras; y las próximas fechas de los artistas que sigues, con cuenta atrás y un aviso cuando anuncian una cerca o salen a la venta sus entradas. De Kulturklik y la agenda turística de Euskadi (Euskadi y Navarra) y de la agenda del Ayuntamiento de Murcia (Murcia), sin clave, y de Ticketmaster (en cualquier sitio, con una clave gratuita).",
@@ -161,6 +161,13 @@
                   "zh-Hans": "今天",
                   "zh-Hant": "今天"
                 },
+                "tomorrow": {
+                  "en": "Tomorrow",
+                  "es": "Mañana",
+                  "de": "Morgen",
+                  "zh-Hans": "明天",
+                  "zh-Hant": "明天"
+                },
                 "weekend": {
                   "en": "This weekend",
                   "es": "Este fin de semana",
@@ -174,6 +181,7 @@
             "enum": [
               "soon",
               "today",
+              "tomorrow",
               "weekend"
             ]
           },
@@ -727,6 +735,13 @@
                   "zh-Hans": "今天",
                   "zh-Hant": "今天"
                 },
+                "tomorrow": {
+                  "en": "Tomorrow",
+                  "es": "Mañana",
+                  "de": "Morgen",
+                  "zh-Hans": "明天",
+                  "zh-Hant": "明天"
+                },
                 "weekend": {
                   "en": "This weekend",
                   "es": "Este fin de semana",
@@ -740,6 +755,7 @@
             "enum": [
               "soon",
               "today",
+              "tomorrow",
               "weekend"
             ]
           },
