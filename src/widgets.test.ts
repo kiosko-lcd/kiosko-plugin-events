@@ -184,7 +184,8 @@ test('your artists: each one’s next date with its countdown, and when its tick
   assert.ok(r.texts.includes('Luna Garai'));
   assert.ok(r.texts.includes('1 h 18'), r.texts.join(' | '));
   assert.ok(r.texts.includes('2 días'));
-  assert.ok(r.texts.some((t) => sp(t).startsWith('a la venta mañana')), r.texts.join(' | '));
+  // Whole or short, as the panel's font leaves room after the date.
+  assert.ok(r.texts.some((t) => /^(a la )?venta mañana 10:00$/.test(sp(t))), r.texts.join(' | '));
   assert.deepEqual(pickFollowed(demo(), { perArtist: 1 }, NOW).map((e) => e.follows), ['Luna Garai', 'Ibai Ensemble']);
   assert.equal(pickFollowed(demo(), { perArtist: 0 }, NOW).length, 4);
 });

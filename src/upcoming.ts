@@ -148,7 +148,7 @@ function render(g: Graphics, ctx: Ctx): void {
     const win = windowOf(options.when, now);
     const locale = intlLocale(ctx.locale);
     const days = win.from === win.to ? dayLabel(win.from, locale) : dayRange(win.from, win.to, locale);
-    const font = { size, family: theme.fonts.sansBold, color: theme.colors.inkDim };
+    const font = { size, family: theme.fonts.sansBold, color: theme.colors.inkDim, ink: true };
     kit.drawTracked(g, kit.truncate(g, `${ctx.t(header)} · ${days}`, box.w, font), box.x, top + size, font);
     top += Math.round(size * 1.7);
   }
@@ -207,7 +207,8 @@ function render(g: Graphics, ctx: Ctx): void {
       const r = { ...plan.rows[i]!, x: plan.rows[i]!.x + dx };
       if ('day' in it) {
         const size = Math.max(10, Math.round(Math.min(text * 0.8, r.h * 0.5)));
-        const font = { size, family: theme.fonts.sansBold, color: theme.colors.inkDim, smallCaps: true };
+        // By its ink: a "J" (JUE) paints left of its start, past the tile's edge.
+        const font = { size, family: theme.fonts.sansBold, color: theme.colors.inkDim, smallCaps: true, ink: true };
         kit.drawTracked(g, kit.truncate(g, dayHeading(ctx, it.day, now), r.w, font), r.x, r.y + r.h * 0.62 + size * 0.36, font);
         return;
       }

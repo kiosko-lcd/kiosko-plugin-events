@@ -125,7 +125,9 @@ function drawRow(g: Graphics, ctx: Ctx, e: AgendaEvent, row: { x: number; y: num
   // Under it: when, where, how far, the sale, the price.
   // The day, unless the countdown on the right already says it ("today").
   const facts: Fact[] = when.time || when.day !== status.text ? [{ text: when.time ? `${when.day} ${when.time}` : when.day, color: theme.colors.ink }] : [];
-  if (sale) facts.push(sale);
+  // The sale whole, or short ("venta mañana 10:00") rather than left out after a long date.
+  const saleShort = saleText(ctx, e, now, true);
+  if (sale) facts.push({ ...sale, ...(saleShort ? { alt: saleShort } : {}) });
   const town = e.town ? { text: e.town, color: theme.colors.inkDim } : undefined;
   // The venue, or the town where it doesn't fit; the town after it too, unless the venue's name has it.
   if (e.venue) facts.push({ text: e.venue, color: theme.colors.inkDim, ...(town && e.venue.includes(town.text) ? { alt: town } : {}) });
